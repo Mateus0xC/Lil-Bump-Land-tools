@@ -43,6 +43,15 @@
     </p>
     <div class="cmd"><pre id="specCmd"></pre><button type="button">Copy</button></div>
   </section>
+
+  <section>
+    <h2>Chauffeur Pig portal delay</h2>
+    <p class="sentence">
+      The Chauffeur Pig must stay in a portal for <input id="portalSeconds" type="text" inputmode="decimal" value="2"> seconds to teleport.
+    </p>
+    <div class="cmd"><pre id="portalCmd"></pre><button type="button">Copy</button></div>
+    <div class="status" id="portalStatus"></div>
+  </section>
 </main>
 
 <script>
@@ -74,6 +83,17 @@ function updateSpectator() {
 }
 document.querySelectorAll('input[name="spec"]').forEach(r => r.addEventListener("change", updateSpectator));
 
+// portal_delay is in ticks (1 tick = 0.05s)
+function updatePortal() {
+  const text = $("portalSeconds").value.trim().replace(",", ".");
+  const ticks = /^\d*\.?\d+$/.test(text) ? Math.round(+text * 20) : null;
+  $("portalCmd").textContent = `/scoreboard players set portal_delay lbl.item.chauffeur_horn ${ticks == null ? "?" : ticks}`;
+  $("portalCmd").nextElementSibling.disabled = ticks == null;
+  $("portalStatus").textContent = ticks == null ? "Enter a number of seconds, like 2 or 0.5." : "";
+  $("portalStatus").className = "status" + (ticks == null ? " error" : "");
+}
+$("portalSeconds").addEventListener("input", updatePortal);
+
 document.querySelectorAll(".cmd button").forEach(btn => btn.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(btn.previousElementSibling.textContent);
@@ -86,6 +106,7 @@ document.querySelectorAll(".cmd button").forEach(btn => btn.addEventListener("cl
 
 updatePlaytime();
 updateSpectator();
+updatePortal();
 </script>
 </body>
 </html>
