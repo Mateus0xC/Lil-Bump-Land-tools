@@ -49,19 +49,20 @@ RARITY_COLOURS = {"common": "white", "uncommon": "yellow", "rare": "aqua", "epic
 
 # Tooltip layout: the first line after the item name sits 12px below it, later lines 10px apart.
 # The painting title is the second line after the name; its title goes up to the name line and its subtitle
-# up to the line in between, both over a rectangle covering those two lines.
+# up to the line in between. The rectangle behind them covers every line down to the painting size line,
+# so the whole tooltip gets an opaque background, framed on top, left and right.
 TITLE_LINES_UP = 2
-COVER_LINES = 2
+COVER_LINES = 4
 MARGIN = 2
+BOTTOM_MARGIN = 1
 FRAME = 2
 
 # Vanilla tooltip: background #100010 at alpha 0xF0, border gradient #5000FF -> #28007F at alpha 0x50,
-# baked as opaque colours. The gradient spans the whole tooltip, about 52px for the disc paintings.
+# baked as opaque colours. The gradient spans the frame's height.
 FILL = (16, 0, 16)
 BORDER_TOP = (0x50, 0x00, 0xFF)
 BORDER_BOTTOM = (0x28, 0x00, 0x7F)
 BORDER_ALPHA = 0x50 / 255
-TOOLTIP_HEIGHT = 52
 
 BITS = 9
 BLOCK = 0xE100
@@ -80,9 +81,10 @@ def line_offset(lines):
 
 SHIFT = line_offset(TITLE_LINES_UP)
 SUBTITLE_SHIFT = SHIFT - line_offset(TITLE_LINES_UP - 1)
-COVER_ROWS = 9 + 2 * MARGIN + line_offset(COVER_LINES - 1)
+COVER_ROWS = 9 + MARGIN + BOTTOM_MARGIN + line_offset(COVER_LINES - 1)
 ASCENT = SHIFT + 7 + MARGIN + FRAME
 COVER_HEIGHT = max(ASCENT, FRAME + COVER_ROWS)
+TOOLTIP_HEIGHT = COVER_ROWS + 1
 
 
 def write_image(path: Path, image: Image.Image) -> None:
