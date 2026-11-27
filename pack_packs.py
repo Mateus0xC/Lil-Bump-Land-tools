@@ -7,6 +7,7 @@ output/resources/  merged_resourcepack: its sources merged into one zip. A sourc
 
 - Folder contents go at the root of the zip (no wrapping folder).
 - Anything listed in "exclude" (e.g. .git, spyglass.json) is left out.
+- Item definitions that several packs select on the same property (e.g. items/painting.json) keep every pack's cases.
 """
 
 import json
@@ -79,12 +80,46 @@ def is_mergeable(rel: str) -> bool:
     return rel.endswith(".json") and len(parts) > 3 and parts[2] in ("lang", "font", "atlases")
 
 
+def is_item_definition(rel: str) -> bool:
+    parts = rel.split("/")
+    return rel.endswith(".json") and len(parts) > 3 and parts[2] == "items"
+
+
+def short_id(value):
+    return value.removeprefix("minecraft:") if isinstance(value, str) else value
+
+
+def merge_item_definitions(old: dict, new: dict):
+    """Two item definitions that both select on the same property (e.g. the painting variant) keep the cases of
+    both; the later pack wins for a case value both define. Returns None when they can't be combined."""
+    a, b = old.get("model", {}), new.get("model", {})
+    if not all(short_id(m.get("type")) == "select" for m in (a, b)):
+        return None
+    if any(short_id(a.get(key)) != short_id(b.get(key)) for key in ("property", "component")):
+        return None
+
+    def whens(case):
+        return {short_id(w) for w in (case["when"] if isinstance(case["when"], list) else [case["when"]])}
+
+    taken = set().union(*(whens(case) for case in b.get("cases", [])))
+    merged = dict(b, cases=b.get("cases", []) + [case for case in a.get("cases", []) if not whens(case) & taken])
+    return dict(new, model=merged)
+
+
 def merge_packs(packs: list[Path], dest: Path) -> None:
-    """Later packs overwrite earlier ones; lang/font/atlases/sounds.json/pack.mcmeta are deep-merged."""
+    """Later packs overwrite earlier ones; lang/font/atlases/sounds.json/pack.mcmeta are deep-merged, and item
+    definitions selecting on the same property keep the cases of both."""
     files: dict[str, bytes] = {}
     for pack in packs:
         for rel, data in read_pack(pack):
-            if rel in files and is_mergeable(rel):
+            if rel in files and is_item_definition(rel):
+                try:
+                    merged = merge_item_definitions(json.loads(files[rel]), json.loads(data))
+                    if merged is not None:
+                        data = json.dumps(merged, indent=2, ensure_ascii=False).encode()
+                except (ValueError, AttributeError, KeyError) as e:
+                    print(f"  warning: couldn't merge {rel}, overwriting ({e})")
+            elif rel in files and is_mergeable(rel):
                 try:
                     d1, d2 = json.loads(files[rel]), json.loads(data)
                     if isinstance(d1, dict) and isinstance(d2, dict):
