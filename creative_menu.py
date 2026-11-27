@@ -398,11 +398,37 @@ def cover(width: int) -> str:
     return blocks + sides
 
 
-# the hidden search text: every title and subtitle, and the disc item name in every game language
+# the hidden search text: every title and subtitle, and every translation of the searched keys, in every game
+# language and in every resource pack found in resourcepacks_dir (a pack may rename them, even with icon glyphs)
 all_languages = ["en_us"] + [n[len("minecraft/lang/"):-5] for n in OBJECTS if n.startswith("minecraft/lang/")]
+search_keys = {part["translate"] for entry in entries for part in entry["search"] if "translate" in part}
 invisible = set(all_titles + all_subtitles)
 for language in all_languages:
-    invisible |= set(vanilla_lang(language).get(DISC_NAME_KEY, ""))
+    lang = vanilla_lang(language)
+    for key in search_keys:
+        invisible |= set(lang.get(key, ""))
+
+
+def pack_langs(pack: Path):
+    if pack.is_dir():
+        for path in pack.glob("assets/*/lang/*.json"):
+            yield path.read_bytes()
+    elif pack.suffix.lower() == ".zip":
+        with zipfile.ZipFile(pack) as archive:
+            for name in archive.namelist():
+                if re.fullmatch(r"assets/[^/]+/lang/[^/]+\.json", name):
+                    yield archive.read(name)
+
+
+for pack in RESOURCEPACKS.iterdir():
+    for raw in pack_langs(pack):
+        try:
+            lang = json.loads(raw.decode("utf-8-sig"))
+        except ValueError:
+            continue
+        for key in search_keys:
+            if isinstance(lang.get(key), str):
+                invisible |= set(lang[key])
 invisible_path = RP_CREATIVE / "font/invisible.json"
 if invisible_path.exists():
     invisible |= set(read_json(invisible_path)["providers"][0]["advances"])
@@ -412,7 +438,9 @@ write_json(invisible_path, {
 
 for language in LANGUAGES:
     names = vanilla[language]
-    base = max(text_width(names[ITEM_NAME_KEY]), text_width(names[TAB_NAME_KEY]))
+    # also the advanced tooltip (F3+H) lines: the item id and a two-digit component count
+    base = max(text_width(names[ITEM_NAME_KEY]), text_width(names[TAB_NAME_KEY]), text_width("minecraft:painting"),
+               text_width(names["item.components"].replace("%s", "99")))
     lang_file = RP_CREATIVE / f"lang/{language}.json"
     keys = {}
     for entry in entries:
