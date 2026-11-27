@@ -233,6 +233,12 @@ for source in CREATIVE["items"]:
             "search": [name] + ([{"text": source["subtitle"].format(id=path.stem)}] if source.get("subtitle") else []),
             "icon": icon(components),
         })
+def disc_name_key(disc: str) -> str:
+    """The translation the disc's own loot table names it with (it follows the disc's comparator signal)."""
+    _, components = loot_item(DP / f"loot_table/disc/discs/{disc}.json")
+    return components.get("item_name", {}).get("translate", DISC_NAME_KEY)
+
+
 for disc in songs:
     entries.append({
         "path": f"lbl/disc/discs/{disc}",
@@ -241,7 +247,7 @@ for disc in songs:
         "title_colour": "aqua",
         "subtitle": {language: songs[disc] for language in LANGUAGES},
         "subtitle_colour": "gray",
-        "search": [{"translate": f"jukebox_song.lbl.{disc}"}, {"translate": DISC_NAME_KEY}],
+        "search": [{"translate": f"jukebox_song.lbl.{disc}"}, {"translate": disc_name_key(disc)}],
         "icon": {"type": "minecraft:model", "model": f"lbl:item/music_disc/{disc}"},
     })
 

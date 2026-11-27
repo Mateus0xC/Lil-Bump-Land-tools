@@ -29,7 +29,10 @@ DP = DATAPACKS / DISCS["datapack"] / "data/lbl"
 RP = RESOURCEPACKS / DISCS["resourcepack"] / "assets/lbl"
 
 BASE_ITEM = "minecraft:music_disc_creator"
-DISC_NAME_KEY = "item.minecraft.music_disc_creator"
+# the item name of each disc is a vanilla disc with the same comparator signal, so packs that show the signal
+# in the disc name (e.g. Vanilla Tweaks) show the right one
+SIGNAL_DISCS = {1: "13", 2: "cat", 3: "blocks", 4: "chirp", 5: "far", 6: "mall", 7: "mellohi", 8: "stal",
+                9: "strad", 10: "ward", 11: "11", 12: "wait", 13: "pigstep", 14: "otherside", 15: "5"}
 
 
 def ogg_seconds(path: Path) -> float:
@@ -55,15 +58,14 @@ def comparator_output(path: Path, n: int) -> int:
     return n % 15 + 1
 
 
-
-def disc_modifiers(disc: str) -> list:
+def disc_modifiers(disc: str, signal: int) -> list:
     return [
         {"type": "minecraft:set_enchantments", "enchantments": {"lbl:rejecting_curse": 1}},
         {
             "type": "minecraft:set_components",
             "components": {
                 "minecraft:custom_data": {"item": "music_disc", "music_disc": disc},
-                "minecraft:item_name": {"translate": DISC_NAME_KEY, "color": "aqua"},
+                "minecraft:item_name": {"translate": f"item.minecraft.music_disc_{SIGNAL_DISCS[signal]}", "color": "aqua"},
                 "minecraft:item_model": f"lbl:music_disc/{disc}",
                 "minecraft:jukebox_playable": f"lbl:{disc}",
                 "minecraft:tooltip_display": {"hidden_components": ["minecraft:enchantments"]},
@@ -78,7 +80,7 @@ sounds = read_json(sounds_path)
 lang_path = RP / "lang/en_us.json"
 lang = read_json(lang_path)
 
-new_sounds, new_lang = {}, {}
+new_sounds, new_lang, signals = {}, {}, {}
 for n, disc in enumerate(songs):
     write_bytes(RP / f"sounds/music_disc/{disc}.ogg", (SOURCE / f"sounds/{disc}.ogg").read_bytes())
     write_bytes(RP / f"textures/item/music_disc/{disc}.png", (SOURCE / f"textures/{disc}.png").read_bytes())
@@ -92,11 +94,12 @@ for n, disc in enumerate(songs):
     new_sounds[f"music_disc.{disc}"] = {"sounds": [{"name": f"lbl:music_disc/{disc}", "stream": True}]}
     new_lang[f"jukebox_song.lbl.{disc}"] = songs[disc]
 
+    signals[disc] = comparator_output(DP / f"jukebox_song/{disc}.json", n)
     write_json(DP / f"jukebox_song/{disc}.json", {
         "sound_event": {"sound_id": f"lbl:music_disc.{disc}"},
         "description": {"translate": f"jukebox_song.lbl.{disc}"},
         "length_in_seconds": round(ogg_seconds(SOURCE / f"sounds/{disc}.ogg"), 2),
-        "comparator_output": comparator_output(DP / f"jukebox_song/{disc}.json", n),
+        "comparator_output": signals[disc],
     }, 4)
     write_json(DP / f"loot_table/disc/discs/{disc}.json", {
         "type": "minecraft:generic",
@@ -105,7 +108,7 @@ for n, disc in enumerate(songs):
             "entries": [{
                 "type": "minecraft:item",
                 "name": BASE_ITEM,
-                "modifier": disc_modifiers(disc),
+                "modifier": disc_modifiers(disc, signals[disc]),
             }],
         }],
     }, 4)
@@ -123,7 +126,7 @@ for disc in random_discs:
     write_json(DP / f"villager_trade/wandering_trader/disc/{disc}.json", {
         "wants": {"id": "minecraft:emerald", "count": DISCS["trader_price"]},
         "gives": {"id": BASE_ITEM},
-        "given_item_modifier": disc_modifiers(disc),
+        "given_item_modifier": disc_modifiers(disc, signals[disc]),
         "max_uses": 1,
         "reputation_discount": 0.05,
     }, 4)
