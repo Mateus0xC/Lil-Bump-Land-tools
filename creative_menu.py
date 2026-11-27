@@ -55,6 +55,8 @@ TITLE_LINES_UP = 2
 COVER_LINES = 4
 MARGIN = 2
 BOTTOM_MARGIN = 1
+# the last rows of the rectangle fade out into the vanilla tooltip background below
+FADE_ROWS = 16
 FRAME = 2
 
 # Vanilla tooltip: background #100010 at alpha 0xF0, border gradient #5000FF -> #28007F at alpha 0x50,
@@ -321,6 +323,16 @@ def border(row: int):
 
 
 ring = FILL + (255,)
+
+
+def faded(colour: tuple, y: int) -> tuple:
+    """Lowers the alpha over the last FADE_ROWS rows of the rectangle."""
+    left = FRAME + COVER_ROWS - y
+    if left > FADE_ROWS:
+        return colour
+    return colour[:3] + (round(255 * left / (FADE_ROWS + 1)),)
+
+
 for bit in range(BITS):
     width = 1 << bit
     image = Image.new("RGBA", (width, COVER_HEIGHT), (0, 0, 0, 0))
@@ -328,7 +340,7 @@ for bit in range(BITS):
         image.putpixel((x, 0), ring)
         image.putpixel((x, 1), border(0))
         for y in range(FRAME, FRAME + COVER_ROWS):
-            image.putpixel((x, y), ring)
+            image.putpixel((x, y), faded(ring, y))
     add_bitmap(f"cover_{width}", image, chr(BLOCK + bit), ASCENT, COVER_HEIGHT)
     spaces[chr(NEGATIVE + bit)] = -width
     spaces[chr(POSITIVE + bit)] = width
@@ -337,8 +349,8 @@ for name, char, outer, inner in [("cover_left", LEFT, 0, 1), ("cover_right", RIG
     image = Image.new("RGBA", (2, COVER_HEIGHT), (0, 0, 0, 0))
     image.putpixel((inner, 0), ring)
     for y in range(1, FRAME + COVER_ROWS):
-        image.putpixel((outer, y), ring)
-        image.putpixel((inner, y), border(y - 1))
+        image.putpixel((outer, y), faded(ring, y))
+        image.putpixel((inner, y), faded(border(y - 1), y))
     add_bitmap(name, image, chr(char), ASCENT, COVER_HEIGHT)
 
 
