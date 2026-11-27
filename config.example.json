@@ -16,5 +16,44 @@
     ],
     "description": "Merged Resourcepack",
     "icon": "Geckonomy/assets/gecon/textures/item/item/currency.png"
+  },
+  "music_discs": {
+    "source_dir": "C:/path/to/music discs",
+    "datapack": "Lil Bump Essentials",
+    "resourcepack": "Lil Bump Essentials",
+    "launcher_dir": "C:/Users/<user>/AppData/Roaming/PrismLauncher",
+    "minecraft_version": "26.3",
+    "languages": [
+      "en_us",
+      "pt_br"
+    ],
+    "lookup_resourcepacks": [
+      "Lil Bump Essentials",
+      "Geckonomy"
+    ],
+    "creative_items": [
+      {
+        "namespace": "lbl",
+        "datapack": "Lil Bump Essentials",
+        "loot_tables": "item",
+        "size": [
+          16,
+          2
+        ],
+        "subtitle": "lbl:{id}",
+        "subtitle_colour": "dark_gray"
+      },
+      {
+        "namespace": "gecon",
+        "datapack": "Geckonomy",
+        "loot_tables": "",
+        "size": [
+          16,
+          1
+        ],
+        "subtitle": "gecon:{id}",
+        "subtitle_colour": "dark_gray"
+      }
+    ]
   }
 }
