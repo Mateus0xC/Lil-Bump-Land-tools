@@ -20,7 +20,11 @@
   "music_discs": {
     "source_dir": "C:/path/to/music discs",
     "datapack": "Lil Bump Essentials",
-    "resourcepack": "Lil Bump Essentials"
+    "resourcepack": "Lil Bump Essentials",
+    "random_exclude": [
+      "chestnuts_roasting_cover"
+    ],
+    "trader_price": 1
   },
   "creative_menu": {
     "datapack": "Lil Bump Essentials",

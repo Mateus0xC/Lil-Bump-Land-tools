@@ -6,7 +6,10 @@ Source folder (music_discs.source_dir), discs are generated in its entry order:
     textures/<id>.png   16x16 item texture
 
 Datapack (lbl):
-    jukebox_song/<id>.json, loot_table/disc/<id>.json, function/disc/give/<id>.mcfunction
+    jukebox_song/<id>.json, loot_table/disc/discs/<id>.json, function/disc/give/<id>.mcfunction,
+    loot_table/disc/random.json (one of the discs at random, except those in music_discs.random_exclude)
+    villager_trade/wandering_trader/disc/<id>.json and the tag #lbl:wandering_trader/disc, the same discs
+    sold for music_discs.trader_price emeralds
 Resourcepack (lbl):
     sounds, item textures, models and item definitions, sounds.json, jukebox_song.lbl.<id> in lang/en_us.json
 
@@ -52,6 +55,23 @@ def comparator_output(path: Path, n: int) -> int:
     return n % 15 + 1
 
 
+
+def disc_modifiers(disc: str) -> list:
+    return [
+        {"type": "minecraft:set_enchantments", "enchantments": {"lbl:rejecting_curse": 1}},
+        {
+            "type": "minecraft:set_components",
+            "components": {
+                "minecraft:custom_data": {"item": "music_disc", "music_disc": disc},
+                "minecraft:item_name": {"translate": DISC_NAME_KEY, "color": "aqua"},
+                "minecraft:item_model": f"lbl:music_disc/{disc}",
+                "minecraft:jukebox_playable": f"lbl:{disc}",
+                "minecraft:tooltip_display": {"hidden_components": ["minecraft:enchantments"]},
+                "minecraft:enchantment_glint_override": False,
+            },
+        },
+    ]
+
 songs = disc_songs()
 sounds_path = RP / "sounds.json"
 sounds = read_json(sounds_path)
@@ -78,31 +98,38 @@ for n, disc in enumerate(songs):
         "length_in_seconds": round(ogg_seconds(SOURCE / f"sounds/{disc}.ogg"), 2),
         "comparator_output": comparator_output(DP / f"jukebox_song/{disc}.json", n),
     }, 4)
-    write_json(DP / f"loot_table/disc/{disc}.json", {
+    write_json(DP / f"loot_table/disc/discs/{disc}.json", {
         "type": "minecraft:generic",
         "pools": [{
             "rolls": 1,
             "entries": [{
                 "type": "minecraft:item",
                 "name": BASE_ITEM,
-                "modifier": [
-                    {"type": "minecraft:set_enchantments", "enchantments": {"lbl:rejecting_curse": 1}},
-                    {
-                        "type": "minecraft:set_components",
-                        "components": {
-                            "minecraft:custom_data": {"item": "music_disc", "music_disc": disc},
-                            "minecraft:item_name": {"translate": DISC_NAME_KEY, "color": "aqua"},
-                            "minecraft:item_model": f"lbl:music_disc/{disc}",
-                            "minecraft:jukebox_playable": f"lbl:{disc}",
-                            "minecraft:tooltip_display": {"hidden_components": ["minecraft:enchantments"]},
-                            "minecraft:enchantment_glint_override": False,
-                        },
-                    },
-                ],
+                "modifier": disc_modifiers(disc),
             }],
         }],
     }, 4)
-    write_text(DP / f"function/disc/give/{disc}.mcfunction", f"loot give @s loot lbl:disc/{disc}\n")
+    write_text(DP / f"function/disc/give/{disc}.mcfunction", f"loot give @s loot lbl:disc/discs/{disc}\n")
+
+random_discs = [disc for disc in songs if disc not in DISCS.get("random_exclude", [])]
+write_json(DP / "loot_table/disc/random.json", {
+    "type": "minecraft:generic",
+    "pools": [{
+        "rolls": 1,
+        "entries": [{"type": "minecraft:loot_table", "value": f"lbl:disc/discs/{disc}"} for disc in random_discs],
+    }],
+}, 4)
+for disc in random_discs:
+    write_json(DP / f"villager_trade/wandering_trader/disc/{disc}.json", {
+        "wants": {"id": "minecraft:emerald", "count": DISCS["trader_price"]},
+        "gives": {"id": BASE_ITEM},
+        "given_item_modifier": disc_modifiers(disc),
+        "max_uses": 1,
+        "reputation_discount": 0.05,
+    }, 4)
+write_json(DP / "tags/villager_trade/wandering_trader/disc.json", {
+    "values": [f"lbl:wandering_trader/disc/{disc}" for disc in random_discs],
+}, 4)
 
 write_json(sounds_path, merge(sounds, new_sounds), "\t")
 write_json(lang_path, merge(lang, new_lang), 2)

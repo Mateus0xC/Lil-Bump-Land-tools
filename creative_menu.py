@@ -231,7 +231,7 @@ for source in CREATIVE["items"]:
         })
 for disc in songs:
     entries.append({
-        "path": f"lbl/disc/{disc}",
+        "path": f"lbl/disc/discs/{disc}",
         "size": DISC_PAINTING_SIZE,
         "title": {language: vanilla[language][DISC_NAME_KEY] for language in LANGUAGES},
         "title_colour": "aqua",
