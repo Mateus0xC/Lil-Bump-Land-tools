@@ -1,0 +1,430 @@
+{
+  "title": {
+    "text": "Lil Bump Land Guide",
+    "color": "white"
+  },
+  "button": [
+    {
+      "text": "☻",
+      "color": "yellow"
+    },
+    {
+      "text": " Lil",
+      "color": "aqua"
+    },
+    {
+      "text": " Bump",
+      "color": "red"
+    },
+    {
+      "text": " Land",
+      "color": "green"
+    },
+    {
+      "text": " ☻",
+      "color": "yellow"
+    }
+  ],
+  "tabs": [
+    {
+      "name": "Items",
+      "pages": [
+        {
+          "loot": "lbl:item/candy_pickaxe",
+          "text": [
+            "A pickaxe made of candy. It mines like a Diamond Pickaxe but breaks after one use, and you can also eat it."
+          ],
+          "more": [
+            "A pickaxe made of candy. It mines like a Diamond Pickaxe, but it has only 1 durability and can't be enchanted.",
+            "*Eating:* as filling as Dried Kelp, with a 5% chance to give you Haste, Speed and Jump Boost for 10 seconds.",
+            "*Where to get it:* 32-64 in igloo chests, or 2 [[Rupees|Rupee]] each at Walter's Shops."
+          ]
+        },
+        {
+          "loot": "lbl:item/chauffeur_horn",
+          "text": [
+            "Summons a saddled Chauffeur Pig that carries you wherever you look, even through lava with Fire Resistance."
+          ],
+          "more": [
+            "Summons an invincible Chauffeur Pig with a saddle. It moves as fast as a donkey, always towards where you are looking.",
+            "*Riding:* press {Space} to stop, and again to keep going. With Fire Resistance you can even ride through lava. The pig disappears when you get off.",
+            "*Uses:* 100, shown on the durability bar.",
+            "*Where to get it:* Stronghold, End City and Nether Fortress loot, or 300 [[Rupees|Rupee]] at Walter's Shops.",
+            "Wild Chauffeur Pigs sometimes wander the End Barrens. They can't be ridden, so leave them be!"
+          ]
+        },
+        {
+          "loot": "lbl:item/dark_chocolate",
+          "text": [
+            "A snack as filling as a Golden Carrot, which you can eat even when full. Trick or treat! It has a 50% chance to trigger a mystery effect."
+          ],
+          "more": [
+            "A snack as filling as a Golden Carrot, which you can eat even when full. Trick or treat! It has a 50% chance to trigger a mystery effect.",
+            "*Crafting:* 1 Nether Brick and 8 Cocoa Beans make 8 Dark Chocolates.",
+            "*Where to get it:* Jungle Pyramids and other jungle structures, or 12 [[Rupees|Rupee]] each at Walter's Shops."
+          ]
+        },
+        {
+          "loot": "lbl:item/gas_mask",
+          "text": [
+            "A helmet with [[Ender Gaze]]: Endermen stay calm when you look at them."
+          ],
+          "more": [
+            "*Ender Gaze:* Endermen stay calm when you look at them.",
+            "*Stats:* protects like an Iron Helmet and lasts as long as a Netherite one. It takes any helmet enchantment except Mending.",
+            "*Repair:* Eyes of Ender or another Gas Mask.",
+            "*Where to get it:* 240 [[Rupees|Rupee]] at Walter's Shops."
+          ]
+        },
+        {
+          "loot": "lbl:item/lasso",
+          "text": [
+            "Pulls players and mobs up to 14 blocks away towards you. Shields can block it."
+          ],
+          "more": [
+            "*Using it:* pulls a player or mob within 14 blocks towards you, with a 6 second cooldown. It works in the off-hand too, and shields can block and counter it.",
+            "*Enchanting:* Unbreaking, Channeling, and either Breach (the target is vulnerable for 2 seconds) or Hematophagy. It can't get Mending.",
+            "*Repair:* Heavy Cores or another Lasso.",
+            "*Crafting:* 1 Heavy Core and 4 String. Also sold for 420 [[Rupees|Rupee]] at Walter's Shops."
+          ]
+        },
+        {
+          "loot": "lbl:item/magnet",
+          "text": [
+            "Instantly picks up the items, XP, tridents and arrows lying on the ground around you."
+          ],
+          "more": [
+            "*Using it:* instantly picks up nearby items on the ground, including XP, tridents and arrows. 7 second cooldown.",
+            "*Channeling:* with it, the Magnet calls lightning down on you. It is the only way to get lightning without a storm.",
+            "*Where to get it:* 360 [[Rupees|Rupee]] at Walter's Shops."
+          ]
+        },
+        {
+          "loot": "lbl:item/scroll_of_escape",
+          "text": [
+            "Teleports you 100 to 1000 blocks away. Great for escaping a fight or reaching the Nether roof."
+          ],
+          "more": [
+            "*Using it:* hold {Use} for 3 seconds to read it, and it teleports you 100 to 1000 blocks away. 30 second cooldown.",
+            "*Crafting:* 2 Echo Shards, 2 Sticks and 1 Paper make 32 Scrolls.",
+            "*Where to get it:* 1-16 in End City and Deep Dark loot, or 20 [[Rupees|Rupee]] each at Walter's Shops."
+          ]
+        },
+        {
+          "loot": "lbl:item/sculk_bottle",
+          "text": [
+            "Stores up to 30 levels of XP, so you can take them back whenever you want."
+          ],
+          "more": [
+            "*Using it:* use it while empty to store up to 30 levels, and use it again to get the XP back. It never runs out, and its bar shows how full it is.",
+            "*Repairing:* hold {Sneak} while taking the XP back to repair your Mending gear with it.",
+            "*Crafting:* 1 Bottle o' Enchanting and 8 Echo Shards."
+          ]
+        },
+        {
+          "loot": "lbl:item/straw_hat",
+          "text": [
+            "A helmet with [[Soil Sympathy]]: it harvests, replants and tills the crops around you."
+          ],
+          "more": [
+            "*Soil Sympathy:* harvests fully grown crops, plants the seeds you hold on tilled dirt and tills dirt with the hoe you hold. Level I works in 3x3, II in 5x5 and III in 7x7.",
+            "*Stats:* protects like an Iron Helmet and lasts as long as a Netherite one. Upgrade it with Soil Sympathy books. It can't get Mending.",
+            "*Repair:* Wheat or another Straw Hat.",
+            "*Where to get it:* 120 [[Rupees|Rupee]] at Walter's Shops."
+          ]
+        },
+        {
+          "loot": "lbl:item/wind_boots",
+          "text": [
+            "Boots with [[Airborne]]: jump again in mid-air for a double jump."
+          ],
+          "more": [
+            "*Airborne:* jump again in mid-air. Time both jumps right to reach 3.5 blocks high (7.5 with Jump Boost II). Each double jump costs 1 durability.",
+            "*Stats:* protect like Chainmail Boots and last as long as Netherite ones. They can't get Mending.",
+            "*Repair:* Wind Charges or another pair of Wind Boots.",
+            "*Where to get it:* 420 [[Rupees|Rupee]] at Walter's Shops."
+          ]
+        },
+        {
+          "loot": "gecon:currency",
+          "text": [
+            "The currency of Lil Bump Land. Spend it at [[Trading Tables|Trading Table]], Walter's Shops and Alfred's Teleport Stations."
+          ],
+          "more": [
+            "*Earning:* 10 Rupees every 10 minutes online (not while AFK). Any ore has a 6% chance to drop one, and they also come from structure chests, spawners, suspicious sand and gravel, and cat gifts.",
+            "*Rupee Ore:* replaces Emerald Ore, mostly in mountains (best at Y 232). It drops 1-15 Rupees, more with Fortune.",
+            "*Balance:* picked-up Rupees go straight to your balance, the purple number next to your name. You still need one empty slot to pick one up.",
+            "*Teleports:* each trip with Alfred's Teleport Stations costs 25 Rupees."
+          ]
+        },
+        {
+          "loot": "gecon:check",
+          "text": [
+            "Send [[Rupees|Rupee]] to another player by signing a check."
+          ],
+          "more": [
+            "*Using it:* use it and pick an amount with the slider. Once you sign it, the Rupees leave your balance and go into a Signed Check, up to 500.",
+            "*Redeeming:* anyone who uses a Signed Check gets its Rupees, even the one who signed it.",
+            "*Crafting:* 1 Paper, 1 Ink Sac and 1 Feather make 4 Empty Checks, right in your inventory."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Blocks",
+      "pages": [
+        {
+          "title": "Glass",
+          "color": "white",
+          "item": "minecraft:glass",
+          "text": [
+            "Silk Touch is not required to break glass in Lil Bump Land. Every type of glass drops itself."
+          ]
+        },
+        {
+          "title": "Cauldron",
+          "color": "white",
+          "item": "minecraft:cauldron",
+          "text": [
+            "Drop dirt into a water cauldron to instantly turn all of it into mud.",
+            "Drop concrete powder into a water cauldron to instantly harden all of it."
+          ]
+        },
+        {
+          "loot": "gecon:trading_table",
+          "text": [
+            "A shop block: sell items to other players for [[Rupees|Rupee]], or buy items from them."
+          ],
+          "more": [
+            "A shop block that sells items to other players for [[Rupees|Rupee]], or buys items from them. You can get one at Walter's Shops.",
+            "*Setting up:* {Sneak + Interact} to configure it and open its inventory. Click the green book to switch between Sell and Buy mode and to set the price.",
+            "*Sell mode:* fill the inventory with the items you are selling. When it runs out of stock, it stops trading until you restock it.",
+            "*Buy mode:* put one of the item you want inside and set how many Rupees you pay for each. Empty it when it gets full.",
+            "*Using it:* {right-click} to trade, {left-click} to preview the trade and {sneak} to see the owner. Punch it 3 times quickly to break it."
+          ]
+        },
+        {
+          "title": "Rupee Ore",
+          "color": "#7c5ff1",
+          "item": "minecraft:emerald_ore",
+          "text": [
+            "Replaces Emerald Ore and drops [[Rupees|Rupee]]. It is most common in mountains."
+          ],
+          "more": [
+            "Replaces Emerald Ore, so it is most common in mountains. The best height to mine it is Y 232.",
+            "*Drops:* 1-15 [[Rupees|Rupee]]. Fortune I drops 5-20, Fortune II 10-30 and Fortune III 10-40.",
+            "*Silk Touch:* picks up the block itself. Smelting or blasting it gives 1 Rupee."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Enchants",
+      "pages": [
+        {
+          "title": "Airborne",
+          "color": "aqua",
+          "item": "minecraft:enchanted_book",
+          "text": [
+            "Only for [[Wind Boots]]: jump again in mid-air for a double jump."
+          ],
+          "more": [
+            "Only for [[Wind Boots]]: jump again in mid-air for a double jump.",
+            "*Height:* time both jumps right to reach 3.5 blocks high, or 7.5 with Jump Boost II.",
+            "*Cost:* each double jump costs 1 durability. It can't be combined with Mending.",
+            "*Where to get it:* it comes on the Wind Boots and isn't sold as a book."
+          ]
+        },
+        {
+          "title": "Ender Gaze",
+          "color": "aqua",
+          "item": "minecraft:enchanted_book",
+          "text": [
+            "For helmets: Endermen stay calm when you look at them. The [[Gas Mask]] and Carved Pumpkins both have it."
+          ],
+          "more": [
+            "For helmets: Endermen stay calm when you look at them.",
+            "*Where to find it:* the [[Gas Mask]] and Carved Pumpkins both have it built in. It isn't sold as a book, and it can't be combined with Mending."
+          ]
+        },
+        {
+          "title": "Hematophagy",
+          "color": "aqua",
+          "item": "minecraft:enchanted_book",
+          "text": [
+            "Every hit you land restores half a hunger point and some saturation."
+          ],
+          "more": [
+            "Every hit you land restores half a hunger point and half a point of saturation.",
+            "*Works on:* crossbows, hoes, [[Lassos|Lasso]], maces, spears and tridents. It can't be combined with Mending.",
+            "*Where to get it:* books cost 300 [[Rupees|Rupee]] at Walter's Shops."
+          ]
+        },
+        {
+          "title": "Precision",
+          "color": "aqua",
+          "item": "minecraft:enchanted_book",
+          "text": [
+            "For crossbows: arrows fly straight, without spread or gravity, exactly where you aim."
+          ],
+          "more": [
+            "For crossbows: arrows fly straight, without spread or gravity, and land exactly where your crosshair points.",
+            "*Limits:* it can't be combined with Mending or Multishot.",
+            "*Where to get it:* books cost 300 [[Rupees|Rupee]] at Walter's Shops."
+          ]
+        },
+        {
+          "title": "Soil Sympathy",
+          "color": "aqua",
+          "item": "minecraft:enchanted_book",
+          "text": [
+            "Only for the [[Straw Hat]]: it harvests, replants and tills the crops around you."
+          ],
+          "more": [
+            "Only for the [[Straw Hat]]: it harvests fully grown crops, plants the seeds you hold on tilled dirt and tills dirt with the hoe you hold. Hoe enchantments still apply.",
+            "*Levels:* I works in a 3x3 area, II in 5x5 and III in 7x7. It can't be combined with Mending.",
+            "*Where to get it:* the Straw Hat comes with level I. Soil Sympathy II books cost 120 [[Rupees|Rupee]] at Walter's Shops."
+          ]
+        },
+        {
+          "title": "Curse of Deteorating",
+          "color": "red",
+          "item": "minecraft:enchanted_book",
+          "text": [
+            "Stops an item from getting Mending. Items with these custom enchantments get it automatically."
+          ],
+          "more": [
+            "Stops an item from getting Mending. When you add an enchantment that doesn't work with Mending, the item gets this curse automatically.",
+            "*Removing it:* a grindstone removes it, except from items whose enchantments are built in, like the [[Gas Mask]].",
+            "It is never found as a book."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mobs",
+      "pages": [
+        {
+          "title": "Creeper",
+          "color": "white",
+          "item": "minecraft:creeper_head",
+          "text": [
+            "Creepers still hurt players and mobs, but their explosions never destroy blocks.",
+            "Some of them even explode into confetti!"
+          ]
+        },
+        {
+          "title": "Husk",
+          "color": "white",
+          "item": "minecraft:husk_spawn_egg",
+          "text": [
+            "Husks drop 0-2 sand when killed, making sand renewable. Looting raises the amount by its level."
+          ]
+        },
+        {
+          "title": "Bat",
+          "color": "white",
+          "item": "minecraft:phantom_membrane",
+          "text": [
+            "Phantoms don't spawn in LBL. Bats drop Phantom Membranes instead."
+          ]
+        },
+        {
+          "title": "Ender Dragon",
+          "color": "white",
+          "item": "minecraft:elytra",
+          "text": [
+            "Every time the Ender Dragon is killed, it drops a dragon egg and an elytra."
+          ]
+        },
+        {
+          "title": "Wandering Trader",
+          "color": "white",
+          "item": "minecraft:wandering_trader_spawn_egg",
+          "text": [
+            "Every Wandering Trader sells a music disc for 1 emerald, along with mini blocks."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mechanics",
+      "pages": [
+        {
+          "title": "Heads",
+          "color": "white",
+          "item": "minecraft:player_head",
+          "text": [
+            "A player drops their head when killed by another player. The head shows who the killer was.",
+            "Mobs also have a chance to drop their head when killed."
+          ]
+        },
+        {
+          "title": "Graves",
+          "color": "white",
+          "item": "minecraft:stone_brick_wall",
+          "text": [
+            "When you die, your items and XP stay in a grave. {Right-click} or {left-click} it to get them back.",
+            "Enter `/trigger graves` for your grave list."
+          ]
+        },
+        {
+          "title": "Timber",
+          "color": "white",
+          "item": "minecraft:iron_axe",
+          "text": [
+            "Chop down a whole tree at once with any axe in survival mode.",
+            "Enter `/trigger TimberToggle` to turn it on or off."
+          ]
+        },
+        {
+          "title": "Nether Portals",
+          "color": "white",
+          "item": "minecraft:flint_and_steel",
+          "text": [
+            "Light nether portals of any shape or size, and use crying obsidian in the frame if you like."
+          ]
+        },
+        {
+          "title": "Stonecutter",
+          "color": "white",
+          "item": "minecraft:stonecutter",
+          "text": [
+            "Use a stonecutter to strip logs, and to choose a painting's variant."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Commands",
+      "pages": [
+        {
+          "title": "Name Colors",
+          "color": "white",
+          "item": "minecraft:name_tag",
+          "text": [
+            "Enter `/trigger color` to list the colors you can set your username to."
+          ]
+        },
+        {
+          "title": "Real-time Clock",
+          "color": "white",
+          "item": "minecraft:clock",
+          "text": [
+            "Enter `/trigger rc_display` to see how long the world has been running, in real time.",
+            "Enter `/trigger rc_help` for details."
+          ]
+        },
+        {
+          "title": "Coordinates HUD",
+          "color": "white",
+          "item": "minecraft:compass",
+          "text": [
+            "Shows your XYZ coordinates and a 24h clock in your action bar.",
+            "Enter `/trigger ch_toggle` to turn it on or off, and `/trigger ch_help` for settings."
+          ]
+        }
+      ]
+    }
+  ]
+}
