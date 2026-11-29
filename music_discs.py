@@ -12,21 +12,28 @@ Datapack (lbl):
     sold for music_discs.trader_price emeralds
 Resourcepack (lbl):
     sounds, item textures, models and item definitions, sounds.json, jukebox_song.lbl.<id> in lang/en_us.json
+Resourcepack (minecraft):
+    sounds.json, the vanilla music discs with the same music_discs.attenuation_distance as the custom ones
+    (a jukebox plays at volume 4, so it is heard up to 4 times that far; the vanilla default is 16)
 
 Run creative_menu.py afterwards to show new discs in the creative menu.
 Files that would not change are left untouched, and nothing is ever deleted.
 """
 
+import json
 import struct
 import sys
 from pathlib import Path
 
 from common import CONFIG, DATAPACKS, RESOURCEPACKS, disc_songs, merge, read_json, write_bytes, write_json, write_text
+from vanilla import asset
 
 DISCS = CONFIG["music_discs"]
 SOURCE = Path(DISCS["source_dir"])
 DP = DATAPACKS / DISCS["datapack"] / "data/lbl"
 RP = RESOURCEPACKS / DISCS["resourcepack"] / "assets/lbl"
+VANILLA_RP = RESOURCEPACKS / DISCS["resourcepack"] / "assets/minecraft"
+ATTENUATION = DISCS["attenuation_distance"]
 
 BASE_ITEM = "minecraft:music_disc_creator"
 # the item name of each disc is a vanilla disc with the same comparator signal, so packs that show the signal
@@ -91,7 +98,8 @@ for n, disc in enumerate(songs):
     write_json(RP / f"items/music_disc/{disc}.json", {
         "model": {"type": "minecraft:model", "model": f"lbl:item/music_disc/{disc}"},
     }, "\t")
-    new_sounds[f"music_disc.{disc}"] = {"sounds": [{"name": f"lbl:music_disc/{disc}", "stream": True}]}
+    new_sounds[f"music_disc.{disc}"] = {"sounds": [{"name": f"lbl:music_disc/{disc}", "stream": True,
+                                                      "attenuation_distance": ATTENUATION}]}
     new_lang[f"jukebox_song.lbl.{disc}"] = songs[disc]
 
     signals[disc] = comparator_output(DP / f"jukebox_song/{disc}.json", n)
@@ -136,6 +144,16 @@ write_json(DP / "tags/villager_trade/wandering_trader/disc.json", {
 
 write_json(sounds_path, merge(sounds, new_sounds), "\t")
 write_json(lang_path, merge(lang, new_lang), 2)
+
+vanilla_sounds_path = VANILLA_RP / "sounds.json"
+vanilla_discs = {}
+for event, entry in json.loads(asset("sounds.json")).items():
+    if event.startswith("music_disc."):
+        vanilla_discs[event] = {"replace": True, "sounds": [
+            dict({"name": sound} if isinstance(sound, str) else sound, attenuation_distance=ATTENUATION)
+            for sound in entry["sounds"]]}
+vanilla_sounds = read_json(vanilla_sounds_path) if vanilla_sounds_path.exists() else {}
+write_json(vanilla_sounds_path, merge(vanilla_sounds, vanilla_discs), "\t")
 
 sys.stdout.reconfigure(encoding="utf-8")
 print(f"{len(songs)} discs")

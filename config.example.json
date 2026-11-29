@@ -28,7 +28,8 @@
     "random_exclude": [
       "chestnuts_roasting_cover"
     ],
-    "trader_price": 1
+    "trader_price": 1,
+    "attenuation_distance": 48
   },
   "creative_menu": {
     "datapack": "Lil Bump Essentials",
