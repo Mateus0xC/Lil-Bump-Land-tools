@@ -1,0 +1,11 @@
+{
+  "loot": "gecon:currency",
+  "text": [
+    "The currency of Lil Bump Land. Spend it at [[Trading Tables|Trading Table]], Walter's Shops and Alfred's Teleport Stations."
+  ],
+  "more": [
+    "*Earning:* 10 Rupees every 10 minutes online (not while AFK). [[Rupee Ores|Rupee Ore]] always drop them, and any other ore has a 6% chance to drop one. They also come from structure chests, spawners, suspicious sand and gravel, and cat gifts.",
+    "*Balance:* picked-up Rupees go straight to your balance, the purple number next to your name in the {Tab} list. You still need one empty slot to pick one up.",
+    "*Spending:* trade with other players at their [[Trading Tables|Trading Table]], buy items and enchanted books at Walter's Shops, and travel with Alfred's Teleport Stations."
+  ]
+}
