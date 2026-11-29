@@ -365,10 +365,12 @@ for tab in tabs:
         dialog = {
             "type": "minecraft:multi_action" if pages > 1 else "minecraft:notice",
             "title": CONTENT["title"],
-            "external_title": CONTENT["button"],
             "body": [title_body(page), item_body(page), {"type": "minecraft:plain_message", "width": total_width + WRAP_SLACK,
                      "contents": body(tab, content_lines[slug(tab["name"]), n])}],
         }
+        if tab is tabs[0] and n == 0:
+            # only the first page is in the pause menu, so only it needs the button label
+            dialog["external_title"] = CONTENT["button"]
         if "more" in page:
             more_lines = page_lines({"text": page["more"]})
             write_json(DP / f"lbl/dialog/guide/{slug(tab['name'])}/{n + 1}_more.json", {
