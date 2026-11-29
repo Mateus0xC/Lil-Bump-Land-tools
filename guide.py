@@ -81,11 +81,27 @@ def pad(width: int) -> list:
     return [{"text": chars, "font": SPACE_FONT}]
 
 
-MARKUP = re.compile(r"`([^`]+)`|\[\[([^\]]+)\]\]|\*([^*]+)\*|\{([^}]+)\}")
+MARKUP = re.compile(r"`([^`]+)`|\[\[([^\]]+)\]\]|\*((?:[^*\[]|\[\[[^\]]*\]\])+)\*|\{([^}]+)\}")
+LINK = re.compile(r"\[\[([^\]]+)\]\]")
+
+
+def heading(text: str) -> list:
+    """The parts of a *heading*: bold text, and bold links when it holds a [[link]]."""
+    out, at = [], 0
+    for match in LINK.finditer(text):
+        if match.start() > at:
+            out.append((text[at:match.start()], "bold", None))
+        label, _, target = match.group(1).partition("|")
+        out.append((label, "heading_link", target or label))
+        at = match.end()
+    if at < len(text):
+        out.append((text[at:], "bold", None))
+    return out
 
 
 def segments(paragraph: str) -> list:
-    """Splits a paragraph into (text, kind, data): plain text, `commands`, [[label|page links]], *bold* and {key} parts."""
+    """Splits a paragraph into (text, kind, data): plain text, `commands`, [[label|page links]], *bold* (which may
+    hold links) and {key} parts."""
     out, at = [], 0
     for match in MARKUP.finditer(paragraph):
         if match.start() > at:
@@ -99,7 +115,7 @@ def segments(paragraph: str) -> list:
         elif key:
             out.append((key, "key", None))
         else:
-            out.append((bold, "bold", None))
+            out += heading(bold)
         at = match.end()
     if at < len(paragraph):
         out.append((paragraph[at:], "plain", None))
@@ -111,13 +127,14 @@ def word_style(kind: str, data, first: bool) -> dict:
         return {"color": COMMAND_COLOUR if first else ARGUMENT_COLOUR,
                 "click_event": {"action": "run_command", "command": data},
                 "hover_event": {"action": "show_text", "value": "Click to run it"}}
-    if kind == "link":
+    if kind in ("link", "heading_link"):
         if slug(data) not in LINKS:
             raise SystemExit(f"guide link to an unknown page: {data}")
         dialog, page = LINKS[slug(data)]
-        return {"color": LINK_COLOUR, "underlined": True,
-                "click_event": {"action": "show_dialog", "dialog": dialog},
-                "hover_event": {"action": "show_text", "value": ["Go to ", title_text(page)]}}
+        style = {"color": LINK_COLOUR, "underlined": True,
+                 "click_event": {"action": "show_dialog", "dialog": dialog},
+                 "hover_event": {"action": "show_text", "value": ["Go to ", title_text(page)]}}
+        return dict(style, color=HEADING_COLOUR, bold=True) if kind == "heading_link" else style
     if kind == "key":
         return {"color": KEY_COLOUR}
     if kind == "bold":
