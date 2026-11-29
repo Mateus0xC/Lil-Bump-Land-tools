@@ -1,4 +1,5 @@
 {
+  "title": "Check",
   "loot": "gecon:check",
   "text": [
     "Send [[Rupees|Rupee]] to another player by signing a check."

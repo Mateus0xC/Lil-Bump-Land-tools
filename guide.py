@@ -2,21 +2,21 @@
 
 guide/settings.json:
     title       dialog title, button: the pause menu button label (text components)
-    translate_titles (below)
 guide/<n>_<tab>/<n>_<page>.json, one folder per tab and one file per page, both in the order of their numbers;
-    the tab is named after its folder ("1_items" is "Items"), the page file name is only for finding it
-    page        {"title", "color", "item" (an item id) or "loot" (a loot table), "text", "more"}
+    the tab is named after its folder ("1_items" is "Items"); links name a page by its file name without the
+    number, which can't repeat anywhere in the guide
+    page        {"title", "color", "item" (an item id) or "loot" (a loot table), "components", "text", "more"}
+                "components" (optional) are added to the item shown, like a player head's "profile"
                 "more" (optional) is a longer text on its own page without the sidebar, opened by a "Read more" link
-                a "loot" page takes its title and colour from the item's English name unless it gives them
-    translate_titles: true shows a loot page's title in the player's language; any page can give "translate",
-                a translation key for its title (the title text above stays the fallback and the link name)
+                without a "title", the page is named after its "translate" key or its item, and the title is shown
+                in the player's language; a "loot" page takes its item's colour unless it gives a "color"
                 text is a list of paragraphs; `backticked` parts are commands (green), and clicking runs them (a dialog can't
                 write in the chat); *starred* parts are headings (bold yellow); {keys} and controls are aqua;
-                [[label|Page title]] (or [[Page title]]) is a link to that page (underlined)
+                [[label|page_file]] is a link to that page (underlined); [[Wind Boots]] links to the wind_boots page
 
 Datapack:
     dialog/guide/<tab>/<n>.json, one dialog per page: the tabs in a sidebar on the left, the page on the right,
-    and arrow buttons to the previous and next page of the tab
+    and arrow buttons to the previous and next page of the tab, with the page number between them, which goes back to the first page
     tags/dialog/pause_screen_additions.json, the guide button in the pause menu
 Resourcepack:
     font/space.json (lbl:space), blank characters of exact widths for lining up the two columns
@@ -25,7 +25,6 @@ The dialog centres every line of its text, so each line is padded to the same wi
 Files that would not change are left untouched, and nothing is ever deleted.
 """
 
-import json
 import re
 import sys
 
@@ -51,7 +50,8 @@ def numbered(paths) -> list:
     return [(name, path) for _, name, path in sorted(entries, key=lambda entry: entry[0])]
 
 
-CONTENT["tabs"] = [{"name": name.replace("_", " ").title(), "pages": [read_json(page) for _, page in numbered(folder.glob("*.json"))]}
+CONTENT["tabs"] = [{"name": name.replace("_", " ").title(),
+                    "pages": [dict(read_json(page), file=file) for file, page in numbered(folder.glob("*.json"))]}
                    for name, folder in numbered(path for path in CONTENT_DIR.iterdir() if path.is_dir())]
 
 SPACE_FONT = "lbl:space"
@@ -112,11 +112,12 @@ def word_style(kind: str, data, first: bool) -> dict:
                 "click_event": {"action": "run_command", "command": data},
                 "hover_event": {"action": "show_text", "value": "Click to run it"}}
     if kind == "link":
-        if data not in LINKS:
+        if slug(data) not in LINKS:
             raise SystemExit(f"guide link to an unknown page: {data}")
+        dialog, page = LINKS[slug(data)]
         return {"color": LINK_COLOUR, "underlined": True,
-                "click_event": {"action": "show_dialog", "dialog": LINKS[data]},
-                "hover_event": {"action": "show_text", "value": f"Go to {data}"}}
+                "click_event": {"action": "show_dialog", "dialog": dialog},
+                "hover_event": {"action": "show_text", "value": ["Go to ", title_text(page)]}}
     if kind == "key":
         return {"color": KEY_COLOUR}
     if kind == "bold":
@@ -228,6 +229,8 @@ def page_title(page: dict) -> tuple:
 def item_body(page: dict) -> dict:
     """The page's item on its own above the guide, drawn as in the inventory without a tooltip."""
     stack = loot_stack(page["loot"]) if "loot" in page else {"id": page["item"]}
+    if "components" in page:
+        stack["components"] = dict(stack.get("components", {}), **page["components"])
     return {"type": "minecraft:item", "item": stack, "show_decorations": False, "show_tooltip": False}
 
 
@@ -254,11 +257,11 @@ def auto_key(page: dict):
 
 
 def title_key(page: dict):
-    """The translation key the page's title follows, if any: its "translate", or with translate_titles on,
-    the name of the page's item when the page doesn't give its own title."""
+    """The translation key the page's title follows, if any: its "translate", or the name of the page's item
+    when the page doesn't give its own title."""
     if "translate" in page:
         return page["translate"]
-    if CONTENT.get("translate_titles") and "title" not in page:
+    if "title" not in page:
         return auto_key(page)
     return None
 
@@ -304,7 +307,14 @@ def more_id(tab: dict, n: int) -> str:
 
 
 tabs = CONTENT["tabs"]
-LINKS = {page_title(page)[0]: dialog_id(tab, n) for tab in tabs for n, page in enumerate(tab["pages"])}
+named = {}
+for tab in tabs:
+    for n, page in enumerate(tab["pages"]):
+        named.setdefault(slug(page["file"]), []).append((dialog_id(tab, n), page))
+repeated = [f"{file}: {', '.join(dialog for dialog, _ in pages)}" for file, pages in named.items() if len(pages) > 1]
+if repeated:
+    raise SystemExit("guide pages with the same file name:\n" + "\n".join(repeated))
+LINKS = {file: pages[0] for file, pages in named.items()}
 sidebar_width = max(text_width(tab["name"]) for tab in tabs)
 content_lines = {}
 for tab in tabs:
@@ -313,15 +323,13 @@ for tab in tabs:
         if "more" in page:
             lines += [([], 0), read_more_line(tab, n)]
         content_lines[slug(tab["name"]), n] = lines
-rows = max(len(tabs), max(len(lines) for lines in content_lines.values()) + 2)
+rows = max(len(tabs), max(len(lines) for lines in content_lines.values()))
 separator = {"text": "|", "color": "dark_gray"}
 total_width = sidebar_width + 2 * GAP + text_width("|") + CONTENT_WIDTH
 
 
-def body(active: dict, lines: list, counter: str | None = None) -> list:
+def body(active: dict, lines: list) -> list:
     height = max(rows, len(lines))
-    if counter:
-        lines = lines + [([], 0)] * (height - 1 - len(lines)) + [([{"text": counter, "color": "dark_gray"}], text_width(counter))]
     out = [""]
     for row in range(height):
         if row:
@@ -354,13 +362,12 @@ for tab in tabs:
     pages = len(tab["pages"])
     for n in range(pages):
         page = tab["pages"][n]
-        counter = f"{n + 1}/{pages}" if pages > 1 else None
         dialog = {
             "type": "minecraft:multi_action" if pages > 1 else "minecraft:notice",
             "title": CONTENT["title"],
             "external_title": CONTENT["button"],
             "body": [title_body(page), item_body(page), {"type": "minecraft:plain_message", "width": total_width + WRAP_SLACK,
-                     "contents": body(tab, content_lines[slug(tab["name"]), n], counter)}],
+                     "contents": body(tab, content_lines[slug(tab["name"]), n])}],
         }
         if "more" in page:
             more_lines = page_lines({"text": page["more"]})
@@ -372,9 +379,10 @@ for tab in tabs:
                 "action": {"label": "← Back", "width": 200, "action": {"type": "show_dialog", "dialog": dialog_id(tab, n)}},
             }, 4)
         if pages > 1:
-            dialog["columns"] = 2
+            dialog["columns"] = 3
             dialog["actions"] = [
                 {"label": "←", "width": 40, "action": {"type": "show_dialog", "dialog": dialog_id(tab, (n - 1) % pages)}},
+                {"label": f"{n + 1}/{pages}", "width": 40, "action": {"type": "show_dialog", "dialog": dialog_id(tab, 0)}},
                 {"label": "→", "width": 40, "action": {"type": "show_dialog", "dialog": dialog_id(tab, (n + 1) % pages)}},
             ]
             dialog["exit_action"] = {"label": {"translate": "gui.done"}, "width": 200}

@@ -1,0 +1,9 @@
+{
+  "title": "Playtime Rewards",
+  "color": "white",
+  "loot": "gecon:currency",
+  "text": [
+    "Every 10 minutes you are online, Walter sends you 10 [[Rupees|Rupee]]. They go straight to your balance.",
+    "You don't get them while AFK."
+  ]
+}
