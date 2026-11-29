@@ -8,6 +8,8 @@ output/resources/  merged_resourcepack: its sources merged into one zip. A sourc
 - Folder contents go at the root of the zip (no wrapping folder).
 - Anything listed in "exclude" (e.g. .git, spyglass.json) is left out.
 - Item definitions that several packs select on the same property (e.g. items/painting.json) keep every pack's cases.
+- Files in "keep_first" keep the first pack's version, for a pack whose file only works with the files of an
+  earlier one (e.g. a blockstate using another pack's textures).
 """
 
 import json
@@ -30,6 +32,7 @@ MERGED_NAME = CONFIG["merged_resourcepack"]["name"]
 MERGED_SOURCES = CONFIG["merged_resourcepack"]["sources"]
 MERGED_DESCRIPTION = CONFIG["merged_resourcepack"]["description"]
 MERGED_ICON = CONFIG["merged_resourcepack"].get("icon")
+KEEP_FIRST = set(CONFIG["merged_resourcepack"].get("keep_first", []))
 
 
 def iter_files(folder: Path):
@@ -112,6 +115,8 @@ def merge_packs(packs: list[Path], dest: Path) -> None:
     files: dict[str, bytes] = {}
     for pack in packs:
         for rel, data in read_pack(pack):
+            if rel in files and rel in KEEP_FIRST:
+                continue
             if rel in files and is_item_definition(rel):
                 try:
                     merged = merge_item_definitions(json.loads(files[rel]), json.loads(data))
