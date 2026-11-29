@@ -376,7 +376,7 @@ for tab in tabs:
                 "title": CONTENT["title"],
                 "body": [title_body(page), item_body(page), {"type": "minecraft:plain_message", "width": CONTENT_WIDTH + WRAP_SLACK,
                          "contents": column(more_lines)}],
-                "action": {"label": "← Back", "width": 200, "action": {"type": "show_dialog", "dialog": dialog_id(tab, n)}},
+                "action": {"label": {"translate": "gui.back"}, "width": 200, "action": {"type": "show_dialog", "dialog": dialog_id(tab, n)}},
             }, 4)
         if pages > 1:
             dialog["columns"] = 3
