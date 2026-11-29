@@ -1,0 +1,25 @@
+{
+  "title": {
+    "text": "Lil Bump Land Wiki",
+    "color": "white"
+  },
+  "button": [
+    {
+      "text": "Lil",
+      "color": "aqua"
+    },
+    {
+      "text": " Bump",
+      "color": "red"
+    },
+    {
+      "text": " Land",
+      "color": "green"
+    },
+    {
+      "text": " Wiki",
+      "color": "yellow"
+    }
+  ],
+  "translate_titles": true
+}

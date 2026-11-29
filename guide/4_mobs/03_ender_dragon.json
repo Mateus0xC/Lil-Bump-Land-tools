@@ -1,0 +1,7 @@
+{
+  "translate": "entity.minecraft.ender_dragon",
+  "item": "minecraft:elytra",
+  "text": [
+    "Every time the Ender Dragon is killed, it drops a dragon egg and an elytra."
+  ]
+}

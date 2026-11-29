@@ -1,0 +1,11 @@
+{
+  "loot": "lbl:item/sculk_bottle",
+  "text": [
+    "Stores up to 30 levels of XP, so you can take them back whenever you want."
+  ],
+  "more": [
+    "*Using it:* use it while empty to store up to 30 levels, and use it again to get the XP back. It never runs out, and its bar shows how full it is.",
+    "*Repairing:* hold {Sneak} while taking the XP back to repair your Mending gear with it.",
+    "*Crafting:* 1 Bottle o' Enchanting and 8 Echo Shards."
+  ]
+}

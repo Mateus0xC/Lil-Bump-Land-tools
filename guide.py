@@ -1,10 +1,15 @@
-"""Generates the server guide dialogs from guide.json. Paths come from config.json ("guide").
+"""Generates the server guide dialogs from the guide folder. Paths come from config.json ("guide").
 
-guide.json:
+guide/settings.json:
     title       dialog title, button: the pause menu button label (text components)
-    tabs        [{"name", "pages": [{"title", "color", "item" (an item id) or "loot" (a loot table), "text", "more"}]}]
+    translate_titles (below)
+guide/<n>_<tab>/<n>_<page>.json, one folder per tab and one file per page, both in the order of their numbers;
+    the tab is named after its folder ("1_items" is "Items"), the page file name is only for finding it
+    page        {"title", "color", "item" (an item id) or "loot" (a loot table), "text", "more"}
                 "more" (optional) is a longer text on its own page without the sidebar, opened by a "Read more" link
                 a "loot" page takes its title and colour from the item's English name unless it gives them
+    translate_titles: true shows a loot page's title in the player's language; any page can give "translate",
+                a translation key for its title (the title text above stays the fallback and the link name)
                 text is a list of paragraphs; `backticked` parts are commands (green), and clicking runs them (a dialog can't
                 write in the chat); *starred* parts are headings (bold yellow); {keys} and controls are aqua;
                 [[label|Page title]] (or [[Page title]]) is a link to that page (underlined)
@@ -25,12 +30,29 @@ import re
 import sys
 
 from common import CONFIG, DATAPACKS, HERE, RESOURCEPACKS, read_json, write_json
-from vanilla import text_width
+from vanilla import text_width, vanilla_lang
 
 GUIDE = CONFIG["guide"]
 DP = DATAPACKS / GUIDE["datapack"] / "data"
 RP = RESOURCEPACKS / GUIDE["resourcepack"] / "assets/lbl"
-CONTENT = read_json(HERE / GUIDE["content"])
+CONTENT_DIR = HERE / GUIDE["content"]
+CONTENT = read_json(CONTENT_DIR / "settings.json")
+NUMBERED = re.compile(r"(\d+)_(.+)")
+
+
+def numbered(paths) -> list:
+    """The <n>_<name> paths in the order of their numbers, as (name, path)."""
+    entries = []
+    for path in paths:
+        match = NUMBERED.fullmatch(path.stem)
+        if not match:
+            raise SystemExit(f"guide entry without an order number: {path}")
+        entries.append((int(match[1]), match[2], path))
+    return [(name, path) for _, name, path in sorted(entries, key=lambda entry: entry[0])]
+
+
+CONTENT["tabs"] = [{"name": name.replace("_", " ").title(), "pages": [read_json(page) for _, page in numbered(folder.glob("*.json"))]}
+                   for name, folder in numbered(path for path in CONTENT_DIR.iterdir() if path.is_dir())]
 
 SPACE_FONT = "lbl:space"
 # blanks of 1, 2, 4 ... 64 px: the game gives a 128 px space advance no width
@@ -152,7 +174,7 @@ def wrap(paragraph: str) -> list:
     return out
 
 
-LANG = {}
+LANG = vanilla_lang("en_us")
 for pack in GUIDE["lookup_resourcepacks"]:
     for path in sorted((RESOURCEPACKS / pack).glob("assets/*/lang/en_us.json")):
         LANG.update(read_json(path))
@@ -178,14 +200,29 @@ def loot_stack(loot: str) -> dict:
     return {"id": item, "components": {k: v for k, v in components.items() if k in ("item_model", "custom_model_data")}}
 
 
+def item_key(item: str):
+    """The translation key of an item's name: item.<namespace>.<id>, or block.<namespace>.<id> for block items."""
+    namespace, path = item.split(":")
+    return next((key for key in (f"item.{namespace}.{path}", f"block.{namespace}.{path}") if key in LANG), None)
+
+
 def page_title(page: dict) -> tuple:
-    """The page's title and colour: given in guide.json, or else the loot table item's English name and colour."""
-    if "title" in page or "loot" not in page:
-        return page["title"], page.get("color", "white")
-    _, components = loot_components(page["loot"])
-    name = components.get("item_name", {})
-    title = LANG.get(name.get("translate"), name.get("fallback", name.get("text", "")))
-    return title, name.get("color", RARITY_COLOURS.get(components.get("rarity", "common"), "white"))
+    """The page's English title and colour. Without a "title", it is the English text of the page's translation
+    key: its "translate", or the name of its item. Without a "color", a loot page takes its item's colour."""
+    colour = "white"
+    if "loot" in page:
+        _, components = loot_components(page["loot"])
+        name = components.get("item_name", {})
+        colour = name.get("color", RARITY_COLOURS.get(components.get("rarity", "common"), "white"))
+    colour = page.get("color", colour)
+    if "title" in page:
+        return page["title"], colour
+    if "loot" in page and "text" in name and "translate" not in page:
+        return name["text"], colour
+    key = auto_key(page)
+    if key not in LANG:
+        raise SystemExit(f"guide page without a title or a known translation key: {page}")
+    return LANG[key], colour
 
 
 def item_body(page: dict) -> dict:
@@ -207,10 +244,39 @@ def title_line(page: dict) -> tuple:
     return parts, width
 
 
+def auto_key(page: dict):
+    """The page's own translation key: its "translate", or else the name of its item."""
+    if "translate" in page:
+        return page["translate"]
+    if "loot" in page:
+        return loot_components(page["loot"])[1].get("item_name", {}).get("translate")
+    return item_key(page["item"])
+
+
+def title_key(page: dict):
+    """The translation key the page's title follows, if any: its "translate", or with translate_titles on,
+    the name of the page's item when the page doesn't give its own title."""
+    if "translate" in page:
+        return page["translate"]
+    if CONTENT.get("translate_titles") and "title" not in page:
+        return auto_key(page)
+    return None
+
+
+def title_text(page: dict) -> dict:
+    """The page's title as a text component, translated when it has a key (English as the fallback)."""
+    title, _ = page_title(page)
+    key = title_key(page)
+    return {"translate": key, "fallback": title} if key else {"text": title}
+
+
 def title_body(page: dict) -> dict:
-    """The page's bold title, centred above its item."""
-    parts, width = title_line(page)
-    return {"type": "minecraft:plain_message", "contents": ["", *parts], "width": width + WRAP_SLACK}
+    """The page's bold title, centred above its item. It stands alone, so its width may change with the language."""
+    if title_key(page) is None:
+        parts, width = title_line(page)
+        return {"type": "minecraft:plain_message", "contents": ["", *parts], "width": total_width + WRAP_SLACK}
+    return {"type": "minecraft:plain_message", "contents": dict(title_text(page), color=page_title(page)[1], bold=True),
+            "width": total_width + WRAP_SLACK}
 
 
 def page_lines(page: dict) -> list:
@@ -225,7 +291,7 @@ def page_lines(page: dict) -> list:
 def read_more_line(tab: dict, n: int) -> tuple:
     return ([{"text": READ_MORE, "color": READ_MORE_COLOUR,
               "click_event": {"action": "show_dialog", "dialog": more_id(tab, n)},
-              "hover_event": {"action": "show_text", "value": f"More about {page_title(tab['pages'][n])[0]}"}}],
+              "hover_event": {"action": "show_text", "value": ["More about ", title_text(tab["pages"][n])]}}],
             text_width(READ_MORE))
 
 

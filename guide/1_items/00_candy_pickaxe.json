@@ -1,0 +1,11 @@
+{
+  "loot": "lbl:item/candy_pickaxe",
+  "text": [
+    "A pickaxe made of candy. It mines like a Diamond Pickaxe but breaks after one use, and you can also eat it."
+  ],
+  "more": [
+    "A pickaxe made of candy. It mines like a Diamond Pickaxe, but it has only 1 durability and can't be enchanted.",
+    "*Eating:* as filling as Dried Kelp, with a 5% chance to give you Haste, Speed and Jump Boost for 10 seconds.",
+    "*Where to get it:* 32-64 in igloo chests, or 2 [[Rupees|Rupee]] each at Walter's Shops."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "color": "aqua",
+  "translate": "enchantment.lbl.windborne",
+  "item": "minecraft:enchanted_book",
+  "text": [
+    "Only for [[Wind Boots]]: jump again in mid-air for a double jump."
+  ],
+  "more": [
+    "Only for [[Wind Boots]]: jump again in mid-air for a double jump.",
+    "*Height:* time both jumps right to reach 3.5 blocks high, or 7.5 with Jump Boost II.",
+    "*Cost:* each double jump costs 1 durability. It can't be combined with Mending.",
+    "*Where to get it:* it comes on the Wind Boots and isn't sold as a book."
+  ]
+}

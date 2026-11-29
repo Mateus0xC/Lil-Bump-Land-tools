@@ -1,0 +1,8 @@
+{
+  "title": "Timber",
+  "item": "minecraft:iron_axe",
+  "text": [
+    "Chop down a whole tree at once with any axe in survival mode.",
+    "Enter `/trigger TimberToggle` to turn it on or off."
+  ]
+}

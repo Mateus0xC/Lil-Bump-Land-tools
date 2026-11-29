@@ -1,0 +1,8 @@
+{
+  "title": "Heads",
+  "item": "minecraft:player_head",
+  "text": [
+    "A player drops their head when killed by another player. The head shows who the killer was.",
+    "Mobs also have a chance to drop their head when killed."
+  ]
+}

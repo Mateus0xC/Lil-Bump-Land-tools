@@ -1,0 +1,7 @@
+{
+  "translate": "entity.minecraft.wandering_trader",
+  "item": "minecraft:wandering_trader_spawn_egg",
+  "text": [
+    "Every Wandering Trader sells a music disc for 1 emerald, along with mini blocks."
+  ]
+}

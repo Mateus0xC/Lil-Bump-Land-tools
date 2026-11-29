@@ -1,0 +1,11 @@
+{
+  "loot": "lbl:item/scroll_of_escape",
+  "text": [
+    "Teleports you 100 to 1000 blocks away. Great for escaping a fight or reaching the Nether roof."
+  ],
+  "more": [
+    "*Using it:* hold {Use} for 3 seconds to read it, and it teleports you 100 to 1000 blocks away. 30 second cooldown.",
+    "*Crafting:* 2 Echo Shards, 2 Sticks and 1 Paper make 32 Scrolls.",
+    "*Where to get it:* 1-16 in End City and Deep Dark loot, or 20 [[Rupees|Rupee]] each at Walter's Shops."
+  ]
+}

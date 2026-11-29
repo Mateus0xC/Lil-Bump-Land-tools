@@ -1,0 +1,7 @@
+{
+  "title": "Real-time Clock",
+  "item": "minecraft:clock",
+  "text": [
+    "Enter `/trigger rc_display` to see how long the world has been running, in real time."
+  ]
+}

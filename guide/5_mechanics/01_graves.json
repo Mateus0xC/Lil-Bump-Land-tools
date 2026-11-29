@@ -1,0 +1,8 @@
+{
+  "title": "Graves",
+  "item": "minecraft:stone_brick_wall",
+  "text": [
+    "When you die, your items and XP stay in a grave. {Right-click} or {left-click} it to get them back.",
+    "Enter `/trigger graves` for your grave list."
+  ]
+}

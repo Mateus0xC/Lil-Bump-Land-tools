@@ -1,0 +1,12 @@
+{
+  "color": "aqua",
+  "translate": "enchantment.lbl.ender_gaze",
+  "item": "minecraft:enchanted_book",
+  "text": [
+    "For helmets: Endermen stay calm when you look at them. The [[Gas Mask]] and Carved Pumpkins both have it."
+  ],
+  "more": [
+    "For helmets: Endermen stay calm when you look at them.",
+    "*Where to find it:* the [[Gas Mask]] and Carved Pumpkins both have it built in. It isn't sold as a book, and it can't be combined with Mending."
+  ]
+}

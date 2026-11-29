@@ -1,0 +1,13 @@
+{
+  "color": "aqua",
+  "translate": "enchantment.lbl.hematophagy",
+  "item": "minecraft:enchanted_book",
+  "text": [
+    "Every hit you land restores half a hunger point and some saturation."
+  ],
+  "more": [
+    "Every hit you land restores half a hunger point and half a point of saturation.",
+    "*Works on:* crossbows, hoes, [[Lassos|Lasso]], maces, spears and tridents. It can't be combined with Mending.",
+    "*Where to get it:* books cost 300 [[Rupees|Rupee]] at Walter's Shops."
+  ]
+}

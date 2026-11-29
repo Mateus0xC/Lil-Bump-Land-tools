@@ -1,0 +1,7 @@
+{
+  "title": "Name Colors",
+  "item": "minecraft:name_tag",
+  "text": [
+    "Enter `/trigger color` to list the colors you can set your username to."
+  ]
+}

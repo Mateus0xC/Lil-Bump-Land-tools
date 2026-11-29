@@ -69,7 +69,7 @@
   "guide": {
     "datapack": "Lil Bump Essentials",
     "resourcepack": "Lil Bump Essentials",
-    "content": "guide.json",
+    "content": "guide",
     "content_width": 200,
     "lookup_resourcepacks": [
       "Lil Bump Essentials",

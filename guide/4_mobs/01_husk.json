@@ -1,0 +1,7 @@
+{
+  "translate": "entity.minecraft.husk",
+  "item": "minecraft:husk_spawn_egg",
+  "text": [
+    "Husks drop 0-2 sand when killed, making sand renewable. Looting raises the amount by its level."
+  ]
+}

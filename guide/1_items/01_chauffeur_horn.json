@@ -1,0 +1,13 @@
+{
+  "loot": "lbl:item/chauffeur_horn",
+  "text": [
+    "Summons a saddled Chauffeur Pig that carries you wherever you look, even through lava with Fire Resistance."
+  ],
+  "more": [
+    "Summons an invincible Chauffeur Pig with a saddle. It moves as fast as a donkey, always towards where you are looking.",
+    "*Riding:* press {Space} to stop, and again to keep going. With Fire Resistance you can even ride through lava. The pig disappears when you get off.",
+    "*Uses:* 100, shown on the durability bar.",
+    "*Where to get it:* Stronghold, End City and Nether Fortress loot, or 300 [[Rupees|Rupee]] at Walter's Shops.",
+    "Wild Chauffeur Pigs sometimes wander the End Barrens. They can't be ridden, so leave them be!"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "loot": "lbl:item/lasso",
+  "text": [
+    "Pulls players and mobs up to 14 blocks away towards you. Shields can block it."
+  ],
+  "more": [
+    "*Using it:* pulls a player or mob within 14 blocks towards you, with a 6 second cooldown. It works in the off-hand too, and shields can block and counter it.",
+    "*Enchanting:* Unbreaking, Channeling, and either Breach (the target is vulnerable for 2 seconds) or Hematophagy. It can't get Mending.",
+    "*Repair:* Heavy Cores or another Lasso.",
+    "*Crafting:* 1 Heavy Core and 4 String. Also sold for 420 [[Rupees|Rupee]] at Walter's Shops."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "color": "red",
+  "translate": "enchantment.lbl.deteorating_curse",
+  "item": "minecraft:enchanted_book",
+  "text": [
+    "Stops an item from getting Mending. Items with these custom enchantments get it automatically."
+  ],
+  "more": [
+    "Stops an item from getting Mending. When you add an enchantment that doesn't work with Mending, the item gets this curse automatically.",
+    "*Removing it:* a grindstone removes it, except from items whose enchantments are built in, like the [[Gas Mask]].",
+    "It is never found as a book."
+  ]
+}

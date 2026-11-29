@@ -1,0 +1,12 @@
+{
+  "loot": "lbl:item/straw_hat",
+  "text": [
+    "A helmet with [[Soil Sympathy]]: it harvests, replants and tills the crops around you."
+  ],
+  "more": [
+    "*Soil Sympathy:* harvests fully grown crops, plants the seeds you hold on tilled dirt and tills dirt with the hoe you hold. Level I works in 3x3, II in 5x5 and III in 7x7.",
+    "*Stats:* protects like an Iron Helmet and lasts as long as a Netherite one. Upgrade it with Soil Sympathy books. It can't get Mending.",
+    "*Repair:* Wheat or another Straw Hat.",
+    "*Where to get it:* 120 [[Rupees|Rupee]] at Walter's Shops."
+  ]
+}

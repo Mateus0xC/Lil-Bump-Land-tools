@@ -1,0 +1,11 @@
+{
+  "loot": "lbl:item/magnet",
+  "text": [
+    "Instantly picks up the items, XP, tridents and arrows lying on the ground around you."
+  ],
+  "more": [
+    "*Using it:* instantly picks up nearby items on the ground, including XP, tridents and arrows. 7 second cooldown.",
+    "*Channeling:* with it, the Magnet calls lightning down on you. It is the only way to get lightning without a storm.",
+    "*Where to get it:* 360 [[Rupees|Rupee]] at Walter's Shops."
+  ]
+}

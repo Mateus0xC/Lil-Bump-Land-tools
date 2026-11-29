@@ -1,0 +1,8 @@
+{
+  "title": "Coordinates HUD",
+  "item": "minecraft:compass",
+  "text": [
+    "Shows your XYZ coordinates and a 24h clock in your action bar.",
+    "Enter `/trigger ch_toggle` to turn it on or off."
+  ]
+}

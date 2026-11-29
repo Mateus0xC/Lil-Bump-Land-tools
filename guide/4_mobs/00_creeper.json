@@ -1,0 +1,7 @@
+{
+  "translate": "entity.minecraft.creeper",
+  "item": "minecraft:creeper_head",
+  "text": [
+    "Every creeper explodes into a burst of confetti! The blast still hurts players and mobs, but it never destroys any blocks."
+  ]
+}

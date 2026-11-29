@@ -1,0 +1,11 @@
+{
+  "loot": "gecon:check",
+  "text": [
+    "Send [[Rupees|Rupee]] to another player by signing a check."
+  ],
+  "more": [
+    "*Using it:* use it and pick an amount with the slider. Once you sign it, the Rupees leave your balance and go into a Signed Check, up to 500.",
+    "*Redeeming:* anyone who uses a Signed Check gets its Rupees, even the one who signed it.",
+    "*Crafting:* 1 Paper, 1 Ink Sac and 1 Feather make 4 Empty Checks, right in your inventory."
+  ]
+}
