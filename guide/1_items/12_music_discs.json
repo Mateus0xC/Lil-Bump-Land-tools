@@ -1,0 +1,13 @@
+{
+  "title": "Music Discs",
+  "loot": "lbl:disc/discs/abolish",
+  "text": [
+    "138 new music discs to collect, each with its own song. Play them in a jukebox, like any other disc."
+  ],
+  "more": [
+    "*Chests:* any structure chest has a 1% chance to hold a disc, and Igloos always have the Anuc7777 disc.",
+    "*Mobs:* jockeys drop one half the time and Evokers always drop one. Fish have a 1% chance to drop one, and 1% of Foxes spawn holding one.",
+    "*Wandering Traders:* they always sell one disc for 1 emerald, and drop one when struck by lightning.",
+    "*Other ways:* fishing, brushing suspicious sand and gravel, infested blocks, Sniffers, cat gifts and Hero of the Village gifts each have a 1% chance. Every level of Luck of the Sea adds 1% to fishing."
+  ]
+}

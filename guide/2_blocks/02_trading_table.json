@@ -4,10 +4,10 @@
     "A shop block: sell items to other players for [[Rupees|Rupee]], or buy items from them."
   ],
   "more": [
-    "A shop block that sells items to other players for [[Rupees|Rupee]], or buys items from them. You can get one at Walter's Shops.",
+    "A shop block that sells items to other players for [[Rupees|Rupee]], or buys items from them. You can get one at [[Walter's Shops|walters_shops]].",
     "*Setting up:* {Sneak + Interact} to configure it and open its inventory. Click the green book to switch between Sell and Buy mode and to set the price.",
     "*Sell mode:* fill the inventory with the items you are selling. When it runs out of stock, it stops trading until you restock it.",
-    "*Buy mode:* put one of the item you want inside and set how many Rupees you pay for each. Empty it when it gets full.",
+    "*Buy mode:* put one of the item you want inside and set how many [[Rupees|rupee]] you pay for each. Empty it when it gets full.",
     "*Using it:* {right-click} to trade, {left-click} to preview the trade and {sneak} to see the owner. Punch it 3 times quickly to break it."
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "title": "Alfred's Teleport Stations",
+  "item": "minecraft:command_block",
+  "text": [
+    "Pay Alfred [[Rupees|rupee]] to teleport to major settlements across Lil Bump Land!"
+  ],
+  "more": [
+    "Pay Alfred [[Rupees|rupee]] to teleport to major settlements across Lil Bump Land! Each trip costs 25 [[Rupees|rupee]].",
+    "*The Canyon & Emissary Castle:* world spawn and the Map Archive.",
+    "*The Royal Region:* Baked Earth Point, Sythia and more.",
+    "*Ersome Island:* a ported Xbox 360 world.",
+    "*Dweller's Hollow:* gigchud's base.",
+    "*Mount Skinny Peonies:* a piece of jobanana's server.",
+    "*The Research Bunker:* chrsffr's base.",
+    "*Walter's Shops:* in The End.",
+    "*4J Studios:* the Title Update 14 tutorial world from the legacy console editions.",
+    "*Outpost 41:* the Title Update 41 tutorial world from the legacy console editions."
+  ]
+}
