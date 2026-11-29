@@ -15,7 +15,10 @@
       "Lil Bump Essentials"
     ],
     "description": "Merged Resourcepack",
-    "icon": "Geckonomy/assets/gecon/textures/item/item/currency.png"
+    "icon": "Geckonomy/assets/gecon/textures/item/item/currency.png",
+    "keep_first": [
+      "assets/minecraft/blockstates/petrified_oak_slab.json"
+    ]
   },
   "minecraft": {
     "launcher_dir": "C:/Users/<user>/AppData/Roaming/PrismLauncher",
@@ -49,8 +52,14 @@
         "loot_tables": "item",
         "size": [
           16,
-          2
+          3
         ],
+        "sizes": {
+          "bookshelf_slab": [
+            16,
+            1
+          ]
+        },
         "subtitle": "lbl:{id}",
         "subtitle_colour": "dark_gray"
       },
@@ -60,7 +69,7 @@
         "loot_tables": "",
         "size": [
           16,
-          1
+          2
         ],
         "subtitle": "gecon:{id}",
         "subtitle_colour": "dark_gray"

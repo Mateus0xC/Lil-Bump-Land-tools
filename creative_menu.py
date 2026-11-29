@@ -26,7 +26,7 @@ from pathlib import Path
 from PIL import Image
 
 from common import CONFIG, DATAPACKS, RESOURCEPACKS, disc_songs, merge, read_json, write_bytes, write_json, write_text
-from vanilla import FONT_SOURCES, OBJECTS, UNIHEX, text_width, vanilla_lang
+from vanilla import FONT_SOURCES, JAR, OBJECTS, UNIHEX, text_width, vanilla_lang
 
 CREATIVE = CONFIG["creative_menu"]
 DATAPACK = DATAPACKS / CREATIVE["datapack"]
@@ -43,7 +43,7 @@ FONT_TEXTURES = RP_CREATIVE / "textures/font/tooltip"
 DISC_NAME_KEY = "item.minecraft.music_disc_creator"
 ITEM_NAME_KEY = "item.minecraft.painting"
 TAB_NAME_KEY = "itemGroup.op"
-DISC_PAINTING_SIZE = (16, 3)
+DISC_PAINTING_SIZE = (16, 4)
 RARITY_COLOURS = {"common": "white", "uncommon": "yellow", "rare": "aqua", "epic": "light_purple"}
 
 # Tooltip layout: the first line after the item name sits 12px below it, later lines 10px apart.
@@ -126,6 +126,8 @@ def item_definition(item_model: str):
         file = pack / f"assets/{namespace}/items/{path}.json"
         if file.exists():
             return read_json(file)["model"]
+    if f"assets/{namespace}/items/{path}.json" in JAR.namelist():
+        return json.loads(JAR.read(f"assets/{namespace}/items/{path}.json"))["model"]
     return {"type": "minecraft:model", "model": f"{namespace}:item/{path}"}
 
 
@@ -159,13 +161,18 @@ entries = []
 for source in CREATIVE["items"]:
     folder = DATAPACKS / source["datapack"] / f"data/{source['namespace']}/loot_table" / source["loot_tables"]
     for path in sorted(folder.glob("*.json")):
-        _, components = loot_item(path)
-        name = components.get("item_name", {"text": path.stem})
+        item, components = loot_item(path)
+        # a plain item (e.g. a vanilla block) keeps its own name and model, so it still stacks with the real one
+        namespace, item_path = split_id(item)
+        components.setdefault("item_model", f"{namespace}:{item_path}")
+        item_key = next((key for key in (f"item.{namespace}.{item_path}", f"block.{namespace}.{item_path}")
+                         if key in vanilla["en_us"] or key in PACK_LANGS["en_us"]), None)
+        name = components.get("item_name", {"translate": item_key} if item_key else {"text": path.stem})
         rarity = components.get("rarity", "common")
         loot_id = "/".join(filter(None, [source["loot_tables"], path.stem]))
         entries.append({
             "path": f"{source['namespace']}/{loot_id}",
-            "size": source["size"],
+            "size": source.get("sizes", {}).get(path.stem, source["size"]),
             "title": {language: translate(name, language) for language in LANGUAGES},
             "title_colour": name.get("color", RARITY_COLOURS.get(rarity, "white")),
             "subtitle": {language: source["subtitle"].format(id=path.stem) for language in LANGUAGES} if source.get("subtitle") else None,

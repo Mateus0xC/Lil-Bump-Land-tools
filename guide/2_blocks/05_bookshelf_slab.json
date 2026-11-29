@@ -1,0 +1,10 @@
+{
+  "item": "minecraft:petrified_oak_slab",
+  "text": [
+    "Half a bookshelf. Mine it with an axe to get 1-2 books, or with Silk Touch to keep the slab."
+  ],
+  "more": [
+    "Half a bookshelf. Mine it with an axe to get 1-2 books, or with Silk Touch to keep the slab.",
+    "*Crafting:* 3 Bookshelves in a row make 6 slabs, or cut 1 Bookshelf into 2 slabs with the [[Block Cutter|stonecutter]]."
+  ]
+}
