@@ -14,11 +14,15 @@ Every block with a rotating property is rotated, except those matching a wrench.
 Every other property keeps its value. States matching
 wrench.skip_states (e.g. one half of a double chest) are left alone.
 
+wrench.setblock_mode: how setblock swaps the state, "replace" (neighbours update) or "strict" (no block updates);
+wrench.strict: blocks that always use "strict", e.g. the observer, which would otherwise fire when turned.
 wrench.block_properties: every block's properties and their values, from IrisDataGen's blocks.json.
 
 Datapack (lbl):
     function/item/wrench/logic/rotate.mcfunction, which picks the block's function
     function/item/wrench/logic/rotate/<block>.mcfunction, one line per state
+    function/item/wrench/logic/rotate_back.mcfunction and rotate_back/<block>.mcfunction, the same turned the
+    other way, for hitting a block with the Wrench
     tags/block/wrench_rotatable.json
 Files that would not change are left untouched, and nothing is ever deleted.
 """
@@ -34,6 +38,8 @@ DP = DATAPACKS / WRENCH["datapack"] / "data/lbl"
 PROPERTIES = read_json(HERE / WRENCH["block_properties"])
 BLACKLIST = [re.compile(pattern) for pattern in WRENCH["blacklist"]]
 TURN_FACE = [re.compile(pattern) for pattern in WRENCH["turn_face"]]
+MODE = WRENCH["setblock_mode"]
+STRICT = [re.compile(pattern) for pattern in WRENCH["strict"]]
 SKIP_STATES = [(re.compile(pattern), states) for pattern, states in WRENCH["skip_states"].items()]
 
 FACING = ["north", "west", "down", "up", "south", "east"]
@@ -83,7 +89,7 @@ def text(block: str, state: dict) -> str:
     return block + "[" + ",".join(f"{k}={v}" for k, v in state.items()) + "]" if state else block
 
 
-blocks = {}
+blocks, backwards = {}, {}
 for block_id, props in PROPERTIES.items():
     block = block_id.removeprefix("minecraft:")
     if any(pattern.fullmatch(block) for pattern in BLACKLIST):
@@ -97,7 +103,8 @@ for block_id, props in PROPERTIES.items():
         rotating.append(("type", ["bottom", "top"]))
     if not rotating:
         continue
-    lines = []
+    mode = "strict" if any(pattern.fullmatch(block) for pattern in STRICT) else MODE
+    lines, back = [], []
     for values in itertools.product(*props.values()):
         state = dict(zip(props, values))
         if skipped(block, state):
@@ -105,9 +112,11 @@ for block_id, props in PROPERTIES.items():
         new = turn(state, rotating)
         if new == state:
             continue
-        lines.append(f"execute if block ~ ~ ~ {text(block, state)} run return run setblock ~ ~ ~ {text(block, new)} strict")
+        lines.append(f"execute if block ~ ~ ~ {text(block, state)} run return run setblock ~ ~ ~ {text(block, new)} {mode}")
+        back.append(f"execute if block ~ ~ ~ {text(block, new)} run return run setblock ~ ~ ~ {text(block, state)} {mode}")
     if lines:
         blocks[block] = lines
+        backwards[block] = back
 
 for block, lines in blocks.items():
     write_text(DP / f"function/item/wrench/logic/rotate/{block}.mcfunction", "\n".join(lines) + "\n")
@@ -115,6 +124,12 @@ write_text(DP / "function/item/wrench/logic/rotate.mcfunction", "\n".join([
     "swing @s mainhand stab 3t",
     "playsound lbl:item.wrench.use block",
     *[f"execute if block ~ ~ ~ {block} run return run function lbl:item/wrench/logic/rotate/{block}" for block in blocks],
+]) + "\n")
+for block, lines in backwards.items():
+    write_text(DP / f"function/item/wrench/logic/rotate_back/{block}.mcfunction", "\n".join(lines) + "\n")
+write_text(DP / "function/item/wrench/logic/rotate_back.mcfunction", "\n".join([
+    "playsound lbl:item.wrench.use block",
+    *[f"execute if block ~ ~ ~ {block} run return run function lbl:item/wrench/logic/rotate_back/{block}" for block in backwards],
 ]) + "\n")
 write_json(DP / "tags/block/wrench_rotatable.json", {"values": [f"minecraft:{block}" for block in blocks]}, 4)
 

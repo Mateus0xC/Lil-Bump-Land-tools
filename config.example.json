@@ -89,6 +89,10 @@
   "wrench": {
     "datapack": "Lil Bump Essentials",
     "block_properties": "data/block_properties.json",
+    "setblock_mode": "replace",
+    "strict": [
+      "observer"
+    ],
     "blacklist": [
       ".*_door",
       ".*_bed",

@@ -1,14 +1,15 @@
 {
   "loot": "lbl:item/wrench",
   "text": [
-    "Right-click a block to rotate it. Works on almost any block."
+    "{Right-click} or {left-click} a block to rotate it either way. Works on almost any block."
   ],
   "more": [
-    "Right-click a block to rotate it. Works on almost any block.",
-    "*Redstone:* repeaters, comparators, observers, pistons, dispensers, droppers, hoppers, crafters, rails, calibrated sculk sensors, and levers on floors and ceilings.",
-    "*Building:* stairs, slabs, trapdoors, fence gates, logs, wood, stems, pillars, chains, hay bales, bone blocks, froglights, end rods and lightning rods.",
-    "*Functional:* furnaces, smokers, blast furnaces, chests, barrels, shulker boxes, lecterns, looms, stonecutters, grindstones, anvils, campfires, beehives, shelves and chiseled bookshelves.",
-    "*Decoration:* signs, hanging signs, banners, heads, pumpkins, jack o'lanterns, glazed terracotta, decorated pots, copper golem statues, bells on the floor, petals and leaf litter.",
-    "It does not work on double blocks (double chests, beds, doors), blocks hanging on a wall or blocks that can't be broken."
+    "{Right-click} a block to rotate it one way and {left-click} to rotate it the other. Only its direction changes, so everything else, like a chest's items or a repeater's delay, stays the same.",
+    "*Redstone:* repeaters, comparators, observers, pistons, dispensers, droppers, hoppers, crafters and rails.",
+    "*Building:* stairs, slabs, trapdoors, fence gates, logs and pillars.",
+    "*Functional:* furnaces, chests, barrels, anvils and more.",
+    "*Decoration:* signs, banners, heads, pumpkins and glazed terracotta.",
+    "It does not work on double blocks (double chests, beds, doors), blocks hanging on a wall or blocks that can't be broken.",
+    "*Where to get it:* 1440 [[Rupees|rupee]] at [[Walter's Shops|walters_shops]]."
   ]
 }
