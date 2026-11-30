@@ -85,5 +85,71 @@
       "Lil Bump Essentials",
       "Geckonomy"
     ]
+  },
+  "wrench": {
+    "datapack": "Lil Bump Essentials",
+    "block_properties": "data/block_properties.json",
+    "blacklist": [
+      ".*_door",
+      ".*_bed",
+      ".*torch",
+      ".*_button",
+      "ladder",
+      "tripwire_hook",
+      "cocoa",
+      ".*amethyst_bud",
+      "amethyst_cluster",
+      "attached_.*_stem",
+      ".*_wall_hanging_sign",
+      ".*_wall_head",
+      ".*_wall_skull",
+      ".*_wall_fan",
+      "pointed_dripstone",
+      "piston_head",
+      "moving_piston",
+      "end_portal_frame",
+      "nether_portal",
+      ".*command_block",
+      "jigsaw",
+      "small_dripleaf",
+      "big_dripleaf.*",
+      "vault",
+      "trial_spawner",
+      "test_block",
+      "test_instance_block",
+      "structure_block",
+      "light",
+      "shelf_mushroom",
+      ".*_wall_banner",
+      ".*_wall_sign"
+    ],
+    "turn_face": [
+      "grindstone"
+    ],
+    "skip_states": {
+      ".*chest": {
+        "type": [
+          "left",
+          "right"
+        ]
+      },
+      "(sticky_)?piston": {
+        "extended": [
+          "true"
+        ]
+      },
+      "lever": {
+        "face": [
+          "wall"
+        ]
+      },
+      "bell": {
+        "attachment": [
+          "ceiling",
+          "single_wall",
+          "double_wall"
+        ]
+      }
+    }
   }
 }

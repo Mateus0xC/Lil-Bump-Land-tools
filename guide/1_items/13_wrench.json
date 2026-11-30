@@ -1,11 +1,10 @@
 {
   "loot": "lbl:item/wrench",
   "text": [
-    "Right-click a redstone component or a glazed terracotta to rotate it."
+    "Right-click a block to rotate it. Works on almost any block."
   ],
   "more": [
-    "Right-click a redstone component or a glazed terracotta to rotate it.",
-    "*Rotates:* repeaters, comparators, observers, dispensers, droppers, hoppers, pistons, sticky pistons, crafters and every glazed terracotta.",
-    "*Crafting:* 3 Gold Ingots and 1 Iron Ingot."
+    "Right-click a block to rotate it. Works on almost any block.",
+    "*Rotates:* redstone components, stairs, slabs, trapdoors, logs and pillars, furnaces, chests, signs, banners, heads, glazed terracotta and more."
   ]
 }
