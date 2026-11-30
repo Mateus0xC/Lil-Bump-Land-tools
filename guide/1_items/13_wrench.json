@@ -5,6 +5,10 @@
   ],
   "more": [
     "Right-click a block to rotate it. Works on almost any block.",
-    "*Rotates:* redstone components, stairs, slabs, trapdoors, logs and pillars, furnaces, chests, signs, banners, heads, glazed terracotta and more."
+    "*Redstone:* repeaters, comparators, observers, pistons, dispensers, droppers, hoppers, crafters, rails, calibrated sculk sensors, and levers on floors and ceilings.",
+    "*Building:* stairs, slabs, trapdoors, fence gates, logs, wood, stems, pillars, chains, hay bales, bone blocks, froglights, end rods and lightning rods.",
+    "*Functional:* furnaces, smokers, blast furnaces, chests, barrels, shulker boxes, lecterns, looms, stonecutters, grindstones, anvils, campfires, beehives, shelves and chiseled bookshelves.",
+    "*Decoration:* signs, hanging signs, banners, heads, pumpkins, jack o'lanterns, glazed terracotta, decorated pots, copper golem statues, bells on the floor, petals and leaf litter.",
+    "It does not work on double blocks (double chests, beds, doors), blocks hanging on a wall or blocks that can't be broken."
   ]
 }
