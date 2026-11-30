@@ -1,7 +1,7 @@
 {
-  "translate": "entity.minecraft.husk",
-  "item": "minecraft:husk_spawn_egg",
+  "title": "Husk, Camel Husk & Parched",
+  "item": "minecraft:sand",
   "text": [
-    "Husks drop 0-2 sand when killed, making sand renewable. Looting raises the amount by its level."
+    "Husks, Camel Husks and Parched drop 1-4 sand when killed, making sand renewable. Looting I raises it to 1-6, Looting II to 1-8 and Looting III to 2-8."
   ]
 }

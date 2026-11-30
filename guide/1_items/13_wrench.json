@@ -1,0 +1,11 @@
+{
+  "loot": "lbl:item/wrench",
+  "text": [
+    "Right-click a redstone component or a glazed terracotta to rotate it."
+  ],
+  "more": [
+    "Right-click a redstone component or a glazed terracotta to rotate it.",
+    "*Rotates:* repeaters, comparators, observers, dispensers, droppers, hoppers, pistons, sticky pistons, crafters and every glazed terracotta.",
+    "*Crafting:* 3 Gold Ingots and 1 Iron Ingot."
+  ]
+}
