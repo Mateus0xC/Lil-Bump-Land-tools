@@ -122,13 +122,13 @@ for block, lines in blocks.items():
     write_text(DP / f"function/item/wrench/logic/rotate/{block}.mcfunction", "\n".join(lines) + "\n")
 write_text(DP / "function/item/wrench/logic/rotate.mcfunction", "\n".join([
     "swing @s mainhand stab 3t",
-    "playsound lbl:item.wrench.use block",
+    "playsound lbl:item.wrench.use block @a",
     *[f"execute if block ~ ~ ~ {block} run return run function lbl:item/wrench/logic/rotate/{block}" for block in blocks],
 ]) + "\n")
 for block, lines in backwards.items():
     write_text(DP / f"function/item/wrench/logic/rotate_back/{block}.mcfunction", "\n".join(lines) + "\n")
 write_text(DP / "function/item/wrench/logic/rotate_back.mcfunction", "\n".join([
-    "playsound lbl:item.wrench.use block",
+    "playsound lbl:item.wrench.use block @a",
     *[f"execute if block ~ ~ ~ {block} run return run function lbl:item/wrench/logic/rotate_back/{block}" for block in backwards],
 ]) + "\n")
 write_json(DP / "tags/block/wrench_rotatable.json", {"values": [f"minecraft:{block}" for block in blocks]}, 4)
