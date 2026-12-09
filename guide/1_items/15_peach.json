@@ -1,0 +1,10 @@
+{
+  "loot": "lbl:item/peach",
+  "text": [
+    "A sweet fruit as filling as a Green Apple."
+  ],
+  "more": [
+    "A sweet fruit as filling as a Green Apple.",
+    "*Where to get it:* sometimes falls from Birch leaves when they decay or are broken without Shears or Silk Touch. Fortune makes it more likely."
+  ]
+}

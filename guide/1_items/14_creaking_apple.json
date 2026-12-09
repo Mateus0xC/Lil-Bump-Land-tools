@@ -1,0 +1,12 @@
+{
+  "color": "aqua",
+  "item": "minecraft:enchanted_golden_apple",
+  "text": [
+    "A Golden Apple made stronger by Creaking Hearts. Gives Absorption, Regeneration, Resistance and Fire Resistance."
+  ],
+  "more": [
+    "The strongest apple there is, made from a Golden Apple and the heart of a Creaking. Eat it for Absorption IV, Regeneration II, Resistance and Fire Resistance.",
+    "*Crafting:* 1 Golden Apple in the middle, 2 Creaking Hearts above and below it and 6 Resin Bricks on the sides.",
+    "*Where to get it:* sometimes found in chests in dungeons, mineshafts, ruined portals, desert pyramids, ancient cities, bastions, woodland mansions and ominous trial chambers."
+  ]
+}
