@@ -30,7 +30,7 @@ How a turn works (function/item/wrench/logic):
     step                    one property one step forward or back
 The block's own state is never listed whole, so a block costs one line however many states it has.
 
-Datapack (lbl): the functions above and tags/block/wrench_rotatable.json.
+Datapack (lbl): the functions above and tags/block/item/wrench/rotatable.json.
 Files that would not change are left untouched, and nothing is ever deleted.
 """
 
@@ -216,7 +216,7 @@ write_text(LOGIC / "turn.mcfunction", "\n".join([
     "function lbl:item/wrench/logic/run with storage lbl:wrench block",
 ]) + "\n")
 write_text(LOGIC / "read.mcfunction", "\n".join(
-    f'execute if block ~ ~ ~ #lbl:wrench_rotatable[{prop}={value}] run data modify storage lbl:wrench state.{prop} set value "{value}"'
+    f'execute if block ~ ~ ~ #lbl:item/wrench/rotatable[{prop}={value}] run data modify storage lbl:wrench state.{prop} set value "{value}"'
     for prop, value in values) + "\n")
 write_text(LOGIC / "block.mcfunction", "\n".join(block_lines) + "\n")
 write_text(LOGIC / "run.mcfunction", "\n".join([
@@ -244,7 +244,7 @@ for kind, name in kinds.items():
 for names, name in sets.items():
     write_text(LOGIC / f"set/{name}.mcfunction",
                "$setblock ~ ~ ~ $(_id)[" + ",".join(f"{p}=$({p})" for p in names) + "] $(_mode)\n")
-write_json(DP / "tags/block/wrench_rotatable.json", {"values": [f"minecraft:{block}" for block in blocks]}, 4)
+write_json(DP / "tags/block/item/wrench/rotatable.json", {"values": [f"minecraft:{block}" for block in blocks]}, 4)
 
 sys.stdout.reconfigure(encoding="utf-8")
 print(f"{len(blocks)} blocks, {len(values)} property values, {len(kinds)} kinds, {len(sets)} property sets, "
