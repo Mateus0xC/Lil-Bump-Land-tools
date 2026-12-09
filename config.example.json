@@ -86,6 +86,14 @@
       "Geckonomy"
     ]
   },
+  "iris": {
+    "datapack": "Lil Bump Essentials",
+    "namespace": "lbl_iris",
+    "no_collision_tag": "lbl:no_collision",
+    "iris_branch": "development",
+    "datagen_branch": "main",
+    "java_home": "C:/Program Files/Java/jdk-<version>"
+  },
   "wrench": {
     "datapack": "Lil Bump Essentials",
     "block_properties": "data/block_properties.json",
