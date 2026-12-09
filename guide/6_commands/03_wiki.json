@@ -2,6 +2,6 @@
   "title": "Lil Bump Land Wiki",
   "item": "minecraft:knowledge_book",
   "text": [
-    "Enter `/trigger wiki` to open this wiki. You can also open it from the pause menu."
+    "Enter `/trigger wiki` to open this wiki. You can also open it from the pause menu or with the {Quick Actions} key."
   ]
 }

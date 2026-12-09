@@ -17,7 +17,8 @@ guide/<n>_<tab>/<n>_<page>.json, one folder per tab and one file per page, both 
 Datapack:
     dialog/guide/<tab>/<n>.json, one dialog per page: the tabs in a sidebar on the left, the page on the right,
     and arrow buttons to the previous and next page of the tab, with the page number between them, which goes back to the first page
-    tags/dialog/pause_screen_additions.json, the guide button in the pause menu
+    tags/dialog/pause_screen_additions.json and tags/dialog/quick_actions.json, the guide in the pause menu and the
+    Quick Actions menu; function/open_guide.mcfunction, run by /trigger wiki; all three open the first page
 Resourcepack:
     font/space.json (lbl:space), blank characters of exact widths for lining up the two columns
 
@@ -28,7 +29,7 @@ Files that would not change are left untouched, and nothing is ever deleted.
 import re
 import sys
 
-from common import CONFIG, DATAPACKS, HERE, RESOURCEPACKS, read_json, write_json
+from common import CONFIG, DATAPACKS, HERE, RESOURCEPACKS, read_json, write_json, write_text
 from vanilla import text_width, vanilla_lang
 
 GUIDE = CONFIG["guide"]
@@ -410,6 +411,9 @@ for tab in tabs:
         write_json(DP / f"lbl/dialog/guide/{slug(tab['name'])}/{n + 1}.json", dialog, 4)
 
 write_json(DP / "minecraft/tags/dialog/pause_screen_additions.json", {"values": [dialog_id(tabs[0], 0)]}, 4)
+write_json(DP / "minecraft/tags/dialog/quick_actions.json", {"values": [dialog_id(tabs[0], 0)]}, 4)
+write_text(DP / "lbl/function/open_guide.mcfunction", f"dialog show @s {dialog_id(tabs[0], 0)}\n"
+           "scoreboard players set @s wiki 0\nscoreboard players enable @s wiki\n")
 write_json(RP / "font/space.json", {"providers": [{"type": "space", "advances": {
     chr(SPACE_FIRST + bit): 1 << bit for bit in range(SPACE_BITS)}}]}, "\t")
 
