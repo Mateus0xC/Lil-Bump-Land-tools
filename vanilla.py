@@ -1,5 +1,6 @@
 """Vanilla game assets for the generators: the client jar, the asset index, the game languages and the default
-font's glyph widths. The launcher folder and the Minecraft version come from config.json ("minecraft")."""
+font's glyph widths. The launcher folder and the Minecraft version come from config.json ("minecraft"); the
+launcher folder is either a Prism Launcher / MultiMC folder or the official launcher's .minecraft folder."""
 
 import io
 import json
@@ -13,8 +14,19 @@ from common import CONFIG, read_json
 LAUNCHER = Path(CONFIG["minecraft"]["launcher_dir"])
 VERSION = CONFIG["minecraft"]["version"]
 
-JAR = zipfile.ZipFile(LAUNCHER / f"libraries/com/mojang/minecraft/{VERSION}/minecraft-{VERSION}-client.jar")
-ASSET_INDEX = read_json(LAUNCHER / f"meta/net.minecraft/{VERSION}.json")["assetIndex"]["id"]
+
+def find(*candidates: Path) -> Path:
+    for path in candidates:
+        if path.exists():
+            return path
+    raise SystemExit(f"Minecraft {VERSION} not found in {LAUNCHER}: set minecraft.launcher_dir and minecraft.version "
+                     "in config.json, and open that version once in the launcher so it downloads")
+
+
+JAR = zipfile.ZipFile(find(LAUNCHER / f"libraries/com/mojang/minecraft/{VERSION}/minecraft-{VERSION}-client.jar",
+                           LAUNCHER / f"versions/{VERSION}/{VERSION}.jar"))
+ASSET_INDEX = read_json(find(LAUNCHER / f"meta/net.minecraft/{VERSION}.json",
+                             LAUNCHER / f"versions/{VERSION}/{VERSION}.json"))["assetIndex"]["id"]
 OBJECTS = read_json(LAUNCHER / f"assets/indexes/{ASSET_INDEX}.json")["objects"]
 
 
