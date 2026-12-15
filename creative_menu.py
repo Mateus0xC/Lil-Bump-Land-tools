@@ -74,6 +74,7 @@ NEGATIVE = 0xE130
 POSITIVE = 0xE140
 TITLE = 0xE200
 SUBTITLE = 0xE400
+LAST_ROW = 0xE800
 
 
 def line_offset(lines):
@@ -86,6 +87,29 @@ COVER_ROWS = 9 + MARGIN + BOTTOM_MARGIN + line_offset(COVER_LINES - 1)
 ASCENT = SHIFT + 7 + MARGIN + FRAME
 COVER_HEIGHT = max(ASCENT, FRAME + COVER_ROWS)
 TOOLTIP_HEIGHT = COVER_ROWS + 1
+# Minecraft wraps item tooltip lines wider than 170px, which would tear the rectangle apart. The text cursor gets as
+# far as the right frame piece, so a wider title or subtitle takes two rows; there are three, down to the painting
+# title's own line.
+MAX_WIDTH = 170 - (MARGIN + 3)
+
+
+def wrap(text: str) -> list[str]:
+    if not text or text_width(text) <= MAX_WIDTH:
+        return [text] if text else []
+    words = text.split(" ")
+    pairs = [[" ".join(words[:i]), " ".join(words[i:])] for i in range(1, len(words))]
+    fitting = [pair for pair in pairs if max(map(text_width, pair)) <= MAX_WIDTH]
+    if not fitting:
+        sys.exit(f"too wide for two tooltip lines: {text}")
+    return next((pair for pair in fitting if pair[0].endswith(" -")), fitting[-1])
+
+
+def tooltip_rows(entry: dict, language: str) -> tuple[list[str], list[str]]:
+    title = wrap(entry["title"][language])
+    subtitle = wrap(entry["subtitle"][language]) if entry["subtitle"] else []
+    if len(title) + len(subtitle) > TITLE_LINES_UP + 1:
+        sys.exit(f"too many tooltip lines: {' '.join(title + subtitle)}")
+    return title, subtitle
 
 
 def write_image(path: Path, image: Image.Image) -> None:
@@ -348,8 +372,12 @@ def shifted_font(name: str, text: str, shift: int, first: int) -> dict:
 
 all_titles = "".join(t for entry in entries for t in entry["title"].values())
 all_subtitles = "".join(t for entry in entries if entry["subtitle"] for t in entry["subtitle"].values())
-title_up = shifted_font("title", all_titles, SHIFT, TITLE)
-subtitle_up = shifted_font("subtitle", all_subtitles, SUBTITLE_SHIFT, SUBTITLE)
+all_rows = [sum(tooltip_rows(entry, language), []) for entry in entries for language in LANGUAGES]
+row_glyphs = [
+    shifted_font("title", all_titles, SHIFT, TITLE),
+    shifted_font("subtitle", all_subtitles + "".join(rows[1] for rows in all_rows if len(rows) > 1), SUBTITLE_SHIFT, SUBTITLE),
+    shifted_font("last_row", "".join(rows[2] for rows in all_rows if len(rows) > 2), 0, LAST_ROW),
+]
 providers.append({"type": "space", "advances": spaces})
 write_json(RP_CREATIVE / "font/tooltip.json", {"providers": providers}, "\t")
 
@@ -410,14 +438,14 @@ for language in LANGUAGES:
     keys = {}
     for entry in entries:
         key = "lbl.creative." + entry["path"].replace("/", ".")
-        title = entry["title"][language]
-        subtitle = entry["subtitle"][language] if entry["subtitle"] else ""
-        width = max(base, text_width(title), text_width(subtitle))
+        title, subtitle = tooltip_rows(entry, language)
+        width = max([base, *map(text_width, title + subtitle)])
+        rows = ["".join(glyphs[c] for c in row) + back(text_width(row)) for glyphs, row in zip(row_glyphs, title + subtitle)]
         keys[f"{key}.cover"] = cover(width)
-        keys[f"{key}.title"] = "".join(title_up[c] for c in title) + back(text_width(title))
+        keys[f"{key}.title"] = "".join(rows[:len(title)])
         if subtitle:
-            keys[f"{key}.subtitle"] = "".join(subtitle_up[c] for c in subtitle)
-        keys[f"{key}.pad"] = forward(max(0, width - text_width(subtitle)))
+            keys[f"{key}.subtitle"] = "".join(rows[len(title):])
+        keys[f"{key}.pad"] = forward(width)
     old = read_json(lang_file) if lang_file.exists() else {}
     write_json(lang_file, keys | {k: v for k, v in old.items() if k not in keys}, 2)
 
