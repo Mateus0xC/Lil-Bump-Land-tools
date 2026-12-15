@@ -1,9 +1,11 @@
-"""Generates the custom music discs. Paths come from config.json ("music_discs").
+"""Adds the new custom music discs. Paths come from config.json ("music_discs").
 
-Source folder (music_discs.source_dir), discs are generated in its entry order:
-    mapeamento.json     {"<id>": {"nome_completo": "Artist - Song", ...}}
-    sounds/<id>.ogg
-    textures/<id>.png   16x16 item texture
+To add a disc:
+    music_discs.list (data/music_discs.json): a line at the end, "<id>": "Artist - Song"
+    resourcepack: assets/lbl/sounds/music_disc/<id>.ogg
+                  assets/lbl/textures/item/music_disc/<id>.png, 16x16
+Discs the datapack already has are left as they are. python music_discs.py --all generates every disc again, to
+apply a changed name, sound or music_discs setting to the existing ones.
 
 Datapack (lbl):
     jukebox_song/<id>.json, loot_table/disc/discs/<id>.json, function/disc/give/<id>.mcfunction,
@@ -11,7 +13,7 @@ Datapack (lbl):
     villager_trade/wandering_trader/disc/<id>.json and the tag #lbl:wandering_trader/disc, the same discs
     sold for music_discs.trader_price emeralds
 Resourcepack (lbl):
-    sounds, item textures, models and item definitions, sounds.json, jukebox_song.lbl.<id> in lang/en_us.json
+    models and item definitions, sounds.json, jukebox_song.lbl.<id> in lang/en_us.json
 Resourcepack (minecraft):
     sounds.json, the vanilla music discs with the same music_discs.attenuation_distance as the custom ones
     (a jukebox plays at volume 4, so it is heard up to 4 times that far; the vanilla default is 16)
@@ -25,11 +27,11 @@ import struct
 import sys
 from pathlib import Path
 
-from common import CONFIG, DATAPACKS, RESOURCEPACKS, disc_songs, merge, read_json, write_bytes, write_json, write_text
+from common import CONFIG, DATAPACKS, RESOURCEPACKS, disc_songs, merge, read_json, write_json, write_text
 from vanilla import asset
 
 DISCS = CONFIG["music_discs"]
-SOURCE = Path(DISCS["source_dir"])
+ALL = "--all" in sys.argv[1:]
 DP = DATAPACKS / DISCS["datapack"] / "data/lbl"
 RP = RESOURCEPACKS / DISCS["resourcepack"] / "assets/lbl"
 VANILLA_RP = RESOURCEPACKS / DISCS["resourcepack"] / "assets/minecraft"
@@ -81,7 +83,22 @@ def disc_modifiers(disc: str, signal: int) -> list:
         },
     ]
 
+
+def append(path: Path, key: str, values: list) -> None:
+    """Adds the values to the end of the file's list `key`; with --all they are the whole list."""
+    table = read_json(path)
+    target = table["pools"][0] if "pools" in table else table
+    target[key] = values if ALL else target[key] + [value for value in values if value not in target[key]]
+    write_json(path, table, 4)
+
+
 songs = disc_songs()
+new = [disc for disc in songs if ALL or not (DP / f"jukebox_song/{disc}.json").exists()]
+missing = [path for disc in new for path in (RP / f"sounds/music_disc/{disc}.ogg",
+                                             RP / f"textures/item/music_disc/{disc}.png") if not path.exists()]
+if missing:
+    sys.exit("missing files:\n" + "\n".join(f"  {path}" for path in missing))
+
 sounds_path = RP / "sounds.json"
 sounds = read_json(sounds_path)
 lang_path = RP / "lang/en_us.json"
@@ -89,8 +106,11 @@ lang = read_json(lang_path)
 
 new_sounds, new_lang, signals = {}, {}, {}
 for n, disc in enumerate(songs):
-    write_bytes(RP / f"sounds/music_disc/{disc}.ogg", (SOURCE / f"sounds/{disc}.ogg").read_bytes())
-    write_bytes(RP / f"textures/item/music_disc/{disc}.png", (SOURCE / f"textures/{disc}.png").read_bytes())
+    if disc not in new:
+        continue
+    new_sounds[f"music_disc.{disc}"] = {"sounds": [{"name": f"lbl:music_disc/{disc}", "stream": True,
+                                                      "attenuation_distance": ATTENUATION}]}
+    new_lang[f"jukebox_song.lbl.{disc}"] = songs[disc]
     write_json(RP / f"models/item/music_disc/{disc}.json", {
         "parent": "minecraft:item/generated",
         "textures": {"layer0": f"lbl:item/music_disc/{disc}"},
@@ -98,15 +118,12 @@ for n, disc in enumerate(songs):
     write_json(RP / f"items/music_disc/{disc}.json", {
         "model": {"type": "minecraft:model", "model": f"lbl:item/music_disc/{disc}"},
     }, "\t")
-    new_sounds[f"music_disc.{disc}"] = {"sounds": [{"name": f"lbl:music_disc/{disc}", "stream": True,
-                                                      "attenuation_distance": ATTENUATION}]}
-    new_lang[f"jukebox_song.lbl.{disc}"] = songs[disc]
 
     signals[disc] = comparator_output(DP / f"jukebox_song/{disc}.json", n)
     write_json(DP / f"jukebox_song/{disc}.json", {
         "sound_event": {"sound_id": f"lbl:music_disc.{disc}"},
         "description": {"translate": f"jukebox_song.lbl.{disc}"},
-        "length_in_seconds": round(ogg_seconds(SOURCE / f"sounds/{disc}.ogg"), 2),
+        "length_in_seconds": round(ogg_seconds(RP / f"sounds/music_disc/{disc}.ogg"), 2),
         "comparator_output": signals[disc],
     }, 4)
     write_json(DP / f"loot_table/disc/discs/{disc}.json", {
@@ -122,14 +139,9 @@ for n, disc in enumerate(songs):
     }, 4)
     write_text(DP / f"function/disc/give/{disc}.mcfunction", f"loot give @s loot lbl:disc/discs/{disc}\n")
 
-random_discs = [disc for disc in songs if disc not in DISCS.get("random_exclude", [])]
-write_json(DP / "loot_table/disc/random.json", {
-    "type": "minecraft:generic",
-    "pools": [{
-        "rolls": 1,
-        "entries": [{"type": "minecraft:loot_table", "value": f"lbl:disc/discs/{disc}"} for disc in random_discs],
-    }],
-}, 4)
+random_discs = [disc for disc in new if disc not in DISCS.get("random_exclude", [])]
+append(DP / "loot_table/disc/random.json", "entries",
+       [{"type": "minecraft:loot_table", "value": f"lbl:disc/discs/{disc}"} for disc in random_discs])
 for disc in random_discs:
     write_json(DP / f"villager_trade/wandering_trader/disc/{disc}.json", {
         "wants": {"id": "minecraft:emerald", "count": DISCS["trader_price"]},
@@ -138,22 +150,21 @@ for disc in random_discs:
         "max_uses": 1,
         "reputation_discount": 0.05,
     }, 4)
-write_json(DP / "tags/villager_trade/wandering_trader/disc.json", {
-    "values": [f"lbl:wandering_trader/disc/{disc}" for disc in random_discs],
-}, 4)
+append(DP / "tags/villager_trade/wandering_trader/disc.json", "values",
+       [f"lbl:wandering_trader/disc/{disc}" for disc in random_discs])
 
 write_json(sounds_path, merge(sounds, new_sounds), "\t")
 write_json(lang_path, merge(lang, new_lang), 2)
 
 vanilla_sounds_path = VANILLA_RP / "sounds.json"
+vanilla_sounds = read_json(vanilla_sounds_path) if vanilla_sounds_path.exists() else {}
 vanilla_discs = {}
 for event, entry in json.loads(asset("sounds.json")).items():
-    if event.startswith("music_disc."):
+    if event.startswith("music_disc.") and (ALL or event not in vanilla_sounds):
         vanilla_discs[event] = {"replace": True, "sounds": [
             dict({"name": sound} if isinstance(sound, str) else sound, attenuation_distance=ATTENUATION)
             for sound in entry["sounds"]]}
-vanilla_sounds = read_json(vanilla_sounds_path) if vanilla_sounds_path.exists() else {}
 write_json(vanilla_sounds_path, merge(vanilla_sounds, vanilla_discs), "\t")
 
 sys.stdout.reconfigure(encoding="utf-8")
-print(f"{len(songs)} discs")
+print(f"{len(songs)} discs, {len(new)} generated" + (f": {', '.join(new)}" if new and not ALL else ""))

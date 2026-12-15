@@ -25,7 +25,7 @@
     "version": "26.3"
   },
   "music_discs": {
-    "source_dir": "C:/path/to/music discs",
+    "list": "data/music_discs.json",
     "datapack": "Lil Bump Essentials",
     "resourcepack": "Lil Bump Essentials",
     "random_exclude": [

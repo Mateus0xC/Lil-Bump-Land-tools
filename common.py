@@ -50,6 +50,5 @@ def merge(old: dict, new: dict) -> dict:
 
 
 def disc_songs() -> dict:
-    """The music discs in entry order, id -> song name, from the music_discs source folder."""
-    mapping = read_json(Path(CONFIG["music_discs"]["source_dir"]) / "mapeamento.json")
-    return {disc: info["nome_completo"] for disc, info in mapping.items()}
+    """The music discs in entry order, id -> song name, from music_discs.list."""
+    return read_json(HERE / CONFIG["music_discs"]["list"])
