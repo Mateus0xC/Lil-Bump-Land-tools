@@ -117,6 +117,7 @@
       ".*_wall_skull",
       ".*_wall_fan",
       "pointed_dripstone",
+      "ice_crystal",
       "piston_head",
       "moving_piston",
       "end_portal_frame",
