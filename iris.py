@@ -3,7 +3,8 @@ in the datapack under its own namespace. Paths come from config.json ("iris" and
 
 Run it again after changing minecraft.version. It always takes the latest Iris and IrisDataGen; when the result
 differs from what the datapack had, it lists every function that uses the library, to test them. Needs git, uv and the Java version IrisDataGen asks for (set
-iris.java_home if it isn't JAVA_HOME). The sources are cloned into .iris/, which git ignores.
+iris.java_home if it isn't JAVA_HOME). The sources are cloned into .iris/, which git ignores. Keep this folder outside
+the world: .iris/ holds a link to the launcher's libraries, and Minecraft won't open a world with a link inside.
 
 1. IrisDataGen reads every block state's shape from the client jar: once the collision shapes, for the tag of
    blocks without collision (iris.no_collision_tag), and once the outline shapes, which Iris is built from, so thin

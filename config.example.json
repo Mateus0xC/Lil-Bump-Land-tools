@@ -1,5 +1,5 @@
 {
-  "datapacks_dir": "..",
+  "datapacks_dir": "C:/Users/<user>/AppData/Roaming/.minecraft/saves/<world>/datapacks",
   "resourcepacks_dir": "C:/Users/<user>/AppData/Roaming/.minecraft/resourcepacks",
   "output_dir": "output",
   "exclude": [
