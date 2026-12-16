@@ -1,0 +1,8 @@
+{
+  "title": "Movement Trails",
+  "item": "minecraft:blaze_powder",
+  "text": [
+    "Particles that follow you as you move.",
+    "Enter `/trigger trail_self` to hide yours, or `/trigger trail_hideall` to hide everyone's."
+  ]
+}
