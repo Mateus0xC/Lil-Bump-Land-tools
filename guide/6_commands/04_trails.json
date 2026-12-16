@@ -1,7 +1,0 @@
-{
-  "title": "Particle Trails",
-  "item": "minecraft:blaze_powder",
-  "text": [
-    "Particles that follow you as you move. Choose yours, or hide them, with `/trigger trails`."
-  ]
-}

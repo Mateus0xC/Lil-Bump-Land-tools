@@ -1,0 +1,8 @@
+{
+  "title": "Cosmetics",
+  "item": "minecraft:blaze_powder",
+  "text": [
+    "Enter `/trigger trails` to choose the particles that follow you as you move, or hide them.",
+    "Enter `/trigger color` to choose the color of your name."
+  ]
+}
