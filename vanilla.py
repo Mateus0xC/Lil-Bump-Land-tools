@@ -80,3 +80,19 @@ def char_width(char: str) -> int:
 
 def text_width(text: str) -> int:
     return sum(char_width(c) for c in text)
+
+
+SPACE_FONT = "lbl:space"
+# blanks of 1, 2, 4 ... 64 px: the game gives a 128 px space advance no width
+SPACE_BITS = 7
+SPACE_FIRST = 0xE000
+
+
+def pad(width: int) -> list:
+    """Blank characters of the resourcepack's lbl:space font, for lining up text in a dialog."""
+    if width <= 0:
+        return []
+    largest = 1 << (SPACE_BITS - 1)
+    chars = chr(SPACE_FIRST + SPACE_BITS - 1) * (width // largest)
+    chars += "".join(chr(SPACE_FIRST + bit) for bit in range(SPACE_BITS - 1) if width % largest >> bit & 1)
+    return [{"text": chars, "font": SPACE_FONT}]

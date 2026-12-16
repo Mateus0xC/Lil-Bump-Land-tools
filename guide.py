@@ -1,7 +1,7 @@
 """Generates the server guide dialogs from the guide folder. Settings come from config.json ("guide").
 
 guide/settings.json:
-    title       dialog title, button: the pause menu button label (text components)
+    title       dialog title (text components), back: the dialog the pages' Back button opens
 guide/<n>_<tab>/<n>_<page>.json, one folder per tab and one file per page, both in the order of their numbers;
     the tab is named after its folder ("1_items" is "Items"); links name a page by its file name without the
     number, which can't repeat anywhere in the guide
@@ -17,8 +17,7 @@ guide/<n>_<tab>/<n>_<page>.json, one folder per tab and one file per page, both 
 Datapack:
     dialog/guide/<tab>/<n>.json, one dialog per page: the tabs in a sidebar on the left, the page on the right,
     and arrow buttons to the previous and next page of the tab, with the page number between them, which goes back to the first page
-    tags/dialog/pause_screen_additions.json and tags/dialog/quick_actions.json, the guide in the pause menu and the
-    Quick Actions menu; function/open_guide.mcfunction, run by /trigger wiki; all three open the first page
+    function/open_guide.mcfunction, run by /trigger wiki, opens the first page
 Resourcepack:
     font/space.json (lbl:space), blank characters of exact widths for lining up the two columns
 
@@ -30,7 +29,7 @@ import re
 import sys
 
 from common import CONFIG, DATAPACKS, HERE, RESOURCEPACKS, read_json, write_json, write_text
-from vanilla import text_width, vanilla_lang
+from vanilla import SPACE_BITS, SPACE_FIRST, SPACE_FONT, pad, text_width, vanilla_lang
 
 GUIDE = CONFIG["guide"]
 DP = DATAPACKS / GUIDE["datapack"] / "data"
@@ -55,10 +54,6 @@ CONTENT["tabs"] = [{"name": name.replace("_", " ").title(),
                     "pages": [dict(read_json(page), file=file) for file, page in numbered(folder.glob("*.json"))]}
                    for name, folder in numbered(path for path in CONTENT_DIR.iterdir() if path.is_dir())]
 
-SPACE_FONT = "lbl:space"
-# blanks of 1, 2, 4 ... 64 px: the game gives a 128 px space advance no width
-SPACE_BITS = 7
-SPACE_FIRST = 0xE000
 GAP = 8
 # the dialog wraps a line as wide as its message width, so the message is a little wider than the lines
 WRAP_SLACK = 16
@@ -71,15 +66,6 @@ ARGUMENT_COLOUR, KEY_COLOUR, LINK_COLOUR, HEADING_COLOUR = "green", "aqua", TEXT
 
 def slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
-
-
-def pad(width: int) -> list:
-    if width <= 0:
-        return []
-    largest = 1 << (SPACE_BITS - 1)
-    chars = chr(SPACE_FIRST + SPACE_BITS - 1) * (width // largest)
-    chars += "".join(chr(SPACE_FIRST + bit) for bit in range(SPACE_BITS - 1) if width % largest >> bit & 1)
-    return [{"text": chars, "font": SPACE_FONT}]
 
 
 MARKUP = re.compile(r"`([^`]+)`|\[\[([^\]]+)\]\]|\*((?:[^*\[]|\[\[[^\]]*\]\])+)\*|\{([^}]+)\}")
@@ -376,6 +362,7 @@ def column(lines: list) -> list:
     return out
 
 
+BACK = {"label": {"translate": "gui.back"}, "width": 200, "action": {"type": "show_dialog", "dialog": CONTENT["back"]}}
 for tab in tabs:
     pages = len(tab["pages"])
     for n in range(pages):
@@ -386,9 +373,6 @@ for tab in tabs:
             "body": [title_body(page), item_body(page), {"type": "minecraft:plain_message", "width": total_width + WRAP_SLACK,
                      "contents": body(tab, content_lines[slug(tab["name"]), n])}],
         }
-        if tab is tabs[0] and n == 0:
-            # only the first page is in the pause menu, so only it needs the button label
-            dialog["external_title"] = CONTENT["button"]
         if "more" in page:
             more_lines = page_lines({"text": page["more"]})
             write_json(DP / f"lbl/dialog/guide/{slug(tab['name'])}/{n + 1}_more.json", {
@@ -405,13 +389,11 @@ for tab in tabs:
                 {"label": f"{n + 1}/{pages}", "width": 40, "action": {"type": "show_dialog", "dialog": dialog_id(tab, 0)}},
                 {"label": "→", "width": 40, "action": {"type": "show_dialog", "dialog": dialog_id(tab, (n + 1) % pages)}},
             ]
-            dialog["exit_action"] = {"label": {"translate": "gui.done"}, "width": 200}
+            dialog["exit_action"] = BACK
         else:
-            dialog["action"] = {"label": {"translate": "gui.done"}, "width": 200}
+            dialog["action"] = BACK
         write_json(DP / f"lbl/dialog/guide/{slug(tab['name'])}/{n + 1}.json", dialog, 4)
 
-write_json(DP / "minecraft/tags/dialog/pause_screen_additions.json", {"values": [dialog_id(tabs[0], 0)]}, 4)
-write_json(DP / "minecraft/tags/dialog/quick_actions.json", {"values": [dialog_id(tabs[0], 0)]}, 4)
 write_text(DP / "lbl/function/open_guide.mcfunction", f"dialog show @s {dialog_id(tabs[0], 0)}\n"
            "scoreboard players set @s wiki 0\nscoreboard players enable @s wiki\n")
 write_json(RP / "font/space.json", {"providers": [{"type": "space", "advances": {

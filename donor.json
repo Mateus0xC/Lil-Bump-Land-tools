@@ -1,0 +1,45 @@
+{
+  "title": "Become a Donor",
+  "color": "#7c5ff1",
+  "url": "https://buymeacoffee.com/buffthepixel.net/membership",
+  "button": "Join on Buy Me a Coffee",
+  "text": "Supporting helps cover Lil Bump Land server costs and ensures we can pay our developers ethical wages for their contributions.",
+  "tiers": [
+    {
+      "name": "Rupee Benefactor",
+      "price": "$4/month",
+      "item": {
+        "id": "minecraft:paper",
+        "components": {
+          "custom_model_data": {
+            "strings": [
+              "gecon.item.check"
+            ]
+          }
+        }
+      },
+      "text": "Grants you access to:",
+      "perks": [
+        "A custom particle trail of your choice",
+        "A donor icon next to your name",
+        "Priority for custom content suggestions",
+        "Work in progress updates"
+      ]
+    },
+    {
+      "name": "Rupee Philanthropist",
+      "shiny": true,
+      "price": "$7/month",
+      "item": {
+        "id": "minecraft:deepslate_emerald_ore"
+      },
+      "text": "Everything in the $4 tier, plus:",
+      "perks": [
+        "15 new Map Arts of your choice a month",
+        "Access to download our custom data/resource packs",
+        "Access to a VIP Lounge via an Alfred Teleport Station",
+        "Alfred will shout you out in chat and advertise anything you'd like once every 3 hours"
+      ]
+    }
+  ]
+}

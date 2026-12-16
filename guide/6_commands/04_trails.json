@@ -1,8 +1,7 @@
 {
-  "title": "Movement Trails",
+  "title": "Particle Trails",
   "item": "minecraft:blaze_powder",
   "text": [
-    "Particles that follow you as you move.",
-    "Enter `/trigger trail_self` to hide yours, `/trigger trail_elytra` to hide it only while gliding, or `/trigger trail_hideall` to hide everyone's."
+    "Particles that follow you as you move. Choose yours, or hide them, with `/trigger trails`."
   ]
 }
