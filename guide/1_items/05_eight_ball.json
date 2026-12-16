@@ -1,0 +1,14 @@
+{
+  "loot": "lbl:item/eight_ball",
+  "text": [
+    "Ask it a yes or no question. Hold on to it and it has a lot more to say."
+  ],
+  "more": [
+    "*Asking:* {right-click} to get a yes, a no or something in between. A yes gives Regeneration and Strength to every player nearby. 15 second cooldown.",
+    "*Company:* it talks about what you do while you hold it, like swimming, sailing, fishing, fighting, opening chests or walking in the rain. It works in either hand.",
+    "*At sea:* while you hold it underwater you get Night Vision, and it heals everyone nearby when it speaks.",
+    "*XP:* it gives 10 levels when you earn a vanilla advancement while holding it, and now and then a level to everyone nearby who isn't AFK.",
+    "*Leaders:* some zombies carry one. They are tougher, heal other undead with it and sometimes drop it. {right-click} a zombie that has nothing in its hand to give it yours and turn it into a leader.",
+    "*Where to get it:* craft it with 1 Heart of the Sea and 8 Obsidian, find it in shipwreck supply chests or take it from a zombie."
+  ]
+}
