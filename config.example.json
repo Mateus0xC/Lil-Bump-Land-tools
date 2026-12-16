@@ -58,6 +58,10 @@
           "bookshelf_slab": [
             16,
             1
+          ],
+          "teleport_marker": [
+            16,
+            1
           ]
         },
         "subtitle": "lbl:{id}",
