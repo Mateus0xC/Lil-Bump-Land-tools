@@ -1,4 +1,4 @@
 output/
-config.json
+paths.json
 __pycache__/
 .iris/

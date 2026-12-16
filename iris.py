@@ -1,9 +1,9 @@
 """Builds the Iris raycast library (github.com/Aeldrion/Iris) for the Minecraft version in config.json and embeds it
-in the datapack under its own namespace. Paths come from config.json ("iris" and "minecraft").
+in the datapack under its own namespace. Settings come from config.json ("iris" and "minecraft").
 
 Run it again after changing minecraft.version. It always takes the latest Iris and IrisDataGen; when the result
 differs from what the datapack had, it lists every function that uses the library, to test them. Needs git, uv and the Java version IrisDataGen asks for (set
-iris.java_home if it isn't JAVA_HOME). The sources are cloned into .iris/, which git ignores. Keep this folder outside
+java_home in paths.json if it isn't JAVA_HOME). The sources are cloned into .iris/, which git ignores. Keep this folder outside
 the world: .iris/ holds a link to the launcher's libraries, and Minecraft won't open a world with a link inside.
 
 1. IrisDataGen reads every block state's shape from the client jar: once the collision shapes, for the tag of
@@ -23,10 +23,10 @@ import subprocess
 import sys
 from pathlib import Path
 
-from common import CONFIG, DATAPACKS, HERE, read_json, write_bytes, write_json, write_text
+from common import CONFIG, DATAPACKS, HERE, PATHS, read_json, write_bytes, write_json, write_text
 
 SETTINGS = CONFIG["iris"]
-LAUNCHER = Path(CONFIG["minecraft"]["launcher_dir"])
+LAUNCHER = Path(PATHS["launcher_dir"])
 VERSION = CONFIG["minecraft"]["version"]
 DATAPACK = DATAPACKS / SETTINGS["datapack"]
 NAMESPACE = SETTINGS["namespace"]
@@ -151,8 +151,8 @@ def main() -> None:
     clone("https://github.com/Aeldrion/Iris.git", IRIS, SETTINGS["iris_branch"])
     clone("https://github.com/Aeldrion/IrisDataGen.git", DATAGEN, SETTINGS["datagen_branch"])
     env = dict(os.environ)
-    if SETTINGS.get("java_home"):
-        env["JAVA_HOME"] = SETTINGS["java_home"]
+    if PATHS.get("java_home"):
+        env["JAVA_HOME"] = PATHS["java_home"]
     mc_dir = minecraft_dir()
 
     print("collision shapes")

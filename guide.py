@@ -1,4 +1,4 @@
-"""Generates the server guide dialogs from the guide folder. Paths come from config.json ("guide").
+"""Generates the server guide dialogs from the guide folder. Settings come from config.json ("guide").
 
 guide/settings.json:
     title       dialog title, button: the pause menu button label (text components)

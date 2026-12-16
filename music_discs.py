@@ -1,4 +1,4 @@
-"""Adds the new custom music discs. Paths come from config.json ("music_discs").
+"""Adds the new custom music discs. Settings come from config.json ("music_discs").
 
 To add a disc:
     music_discs.list (data/music_discs.json): a line at the end, "<id>": "Artist - Song"

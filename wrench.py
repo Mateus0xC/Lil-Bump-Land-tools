@@ -1,4 +1,4 @@
-"""Generates what the Wrench rotates. Paths come from config.json ("wrench").
+"""Generates what the Wrench rotates. Settings come from config.json ("wrench").
 
 Every block with a rotating property is rotated, except those matching a wrench.blacklist pattern:
     facing          north -> west -> down -> up -> south -> east, skipping the values a block doesn't have

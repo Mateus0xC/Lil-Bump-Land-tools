@@ -1,14 +1,15 @@
-"""Shared config and file helpers for the generators. Writes leave unchanged files untouched and never delete."""
+"""Shared config (config.json, and this computer's folders in paths.json) and file helpers for the generators. Writes leave unchanged files untouched and never delete."""
 
 import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-if not (HERE / "config.json").exists():
-    raise SystemExit("config.json not found: copy config.example.json to config.json and set your paths.")
+if not (HERE / "paths.json").exists():
+    raise SystemExit("paths.json not found: copy paths.example.json to paths.json and set your paths.")
 CONFIG = json.loads((HERE / "config.json").read_text(encoding="utf-8"))
-DATAPACKS = (HERE / CONFIG["datapacks_dir"]).resolve()
-RESOURCEPACKS = (HERE / CONFIG["resourcepacks_dir"]).resolve()
+PATHS = json.loads((HERE / "paths.json").read_text(encoding="utf-8"))
+DATAPACKS = (HERE / PATHS["datapacks_dir"]).resolve()
+RESOURCEPACKS = (HERE / PATHS["resourcepacks_dir"]).resolve()
 
 
 def read_json(path: Path):

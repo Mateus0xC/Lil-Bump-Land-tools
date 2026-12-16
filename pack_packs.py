@@ -1,4 +1,4 @@
-"""Builds release zips into the output folder. Paths and names come from config.json.
+"""Builds release zips into the output folder. Names come from config.json, folders from paths.json.
 
 output/data/       every folder in datapacks_dir, zipped (existing .zip files are copied as-is)
 output/resources/  merged_resourcepack: its sources merged into one zip. A source is a folder or
@@ -17,14 +17,8 @@ import shutil
 import zipfile
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-if not (HERE / "config.json").exists():
-    raise SystemExit("config.json not found: copy config.example.json to config.json and set your paths.")
-CONFIG = json.loads((HERE / "config.json").read_text(encoding="utf-8"))
+from common import CONFIG, DATAPACKS as SOURCE, HERE, RESOURCEPACKS
 
-# Relative paths in config.json are relative to this script's folder
-SOURCE = (HERE / CONFIG["datapacks_dir"]).resolve()
-RESOURCEPACKS = (HERE / CONFIG["resourcepacks_dir"]).resolve()
 OUTPUT = (HERE / CONFIG["output_dir"]).resolve()
 EXCLUDE = set(CONFIG["exclude"])
 

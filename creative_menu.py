@@ -1,4 +1,4 @@
-"""Generates the creative menu entries. Paths come from config.json ("creative_menu").
+"""Generates the creative menu entries. Settings come from config.json ("creative_menu").
 
 One painting per music disc (from music_discs.list, in entry order) and per item loot table listed
 in creative_menu.items:
