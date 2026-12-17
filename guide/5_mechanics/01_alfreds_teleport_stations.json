@@ -1,6 +1,6 @@
 {
   "title": "Alfred's Teleport Stations",
-  "item": "minecraft:command_block",
+  "item": "minecraft:ender_pearl",
   "text": [
     "Pay Alfred [[Rupees|rupee]] to teleport to major settlements across Lil Bump Land!"
   ],

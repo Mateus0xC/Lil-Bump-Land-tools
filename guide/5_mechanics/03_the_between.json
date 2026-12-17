@@ -1,0 +1,12 @@
+{
+  "title": "The Between",
+  "color": "white",
+  "loot": "lbl:item/wedge_orb",
+  "text": [
+    "A chaotic dimension of massive spires and mountains, where every block is random."
+  ],
+  "more": [
+    "A chaotic dimension with no biomes. Each block that generates is random, so the terrain can be made out of anything. [[Creepers|creeper]], [[Interdimensional Chauffeur Pigs|chauffeur_horn]] and Endermites spawn here.",
+    "*Getting there:* only donors can enter, with a [[Cuneas Orb]] or through the basement of any [[Alfred Teleport Station|alfreds_teleport_stations]]."
+  ]
+}
