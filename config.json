@@ -2,7 +2,12 @@
   "output_dir": "output",
   "exclude": [
     ".git",
+    ".gitignore",
+    ".claude",
+    "docs",
     "spyglass.json",
+    "Selected Packs.txt",
+    "Selected Packs.zip",
     "pack.png"
   ],
   "merged_resourcepack": {
