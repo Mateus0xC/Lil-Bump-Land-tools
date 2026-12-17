@@ -1,11 +1,10 @@
 {
   "item": "minecraft:petrified_oak_slab",
   "text": [
-    "Half a bookshelf that powers Enchanting Tables. Mine it with an axe to get 1-2 books, or with Silk Touch to keep the slab."
+    "Half a bookshelf, for decoration. Mine it with an axe to get 1-2 books, or with Silk Touch to keep the slab."
   ],
   "more": [
-    "Half a bookshelf that powers Enchanting Tables. Mine it with an axe to get 1-2 books, or with Silk Touch to keep the slab.",
-    "*Enchanting:* each slab powers an Enchanting Table as much as a full Bookshelf. Chiseled Bookshelves power it too, with or without books.",
+    "Half a bookshelf, for decoration. Mine it with an axe to get 1-2 books, or with Silk Touch to keep the slab.",
     "*Crafting:* 3 Bookshelves in a row make 6 slabs, or cut 1 Bookshelf into 2 slabs with the [[Block Cutter|stonecutter]]."
   ]
 }
