@@ -12,6 +12,7 @@ output/resources/  merged_resourcepack: its sources merged into one zip. A sourc
   earlier one (e.g. a blockstate using another pack's textures).
 """
 
+import hashlib
 import json
 import shutil
 import zipfile
@@ -167,8 +168,11 @@ def main() -> None:
             print(f"  copied  {entry.name}")
 
     print("Resourcepacks:")
-    merge_packs([RESOURCEPACKS / name for name in MERGED_SOURCES], resources_out / f"{MERGED_NAME}.zip")
+    merged = resources_out / f"{MERGED_NAME}.zip"
+    merge_packs([RESOURCEPACKS / name for name in MERGED_SOURCES], merged)
     print(f"  merged  {' + '.join(Path(name).name for name in MERGED_SOURCES)} -> {MERGED_NAME}")
+    with merged.open("rb") as file:
+        print(f"  sha1    {hashlib.file_digest(file, 'sha1').hexdigest()}")
 
     print(f"\nDone -> {OUTPUT}")
 

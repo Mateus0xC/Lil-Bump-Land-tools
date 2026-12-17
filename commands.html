@@ -21,6 +21,19 @@
   </section>
 
   <section>
+    <h2>Donors</h2>
+    <p class="sentence">
+      Player name: <input id="donorName" type="text" placeholder="Steve" autocomplete="off" spellcheck="false" style="width: 180px; text-align: left">
+    </p>
+    <p class="desc">Make them a donor:</p>
+    <div class="cmd"><pre id="donorAddCmd"></pre><button type="button">Copy</button></div>
+    <p class="desc" style="margin-top: 14px">Remove donor tag:</p>
+    <div class="cmd"><pre id="donorRemoveCmd"></pre><button type="button">Copy</button></div>
+    <p class="hint" style="margin-top: 14px">Works for offline players too: the change is applied when they join. Write the name with the exact upper and lower case.</p>
+    <div class="status" id="donorStatus"></div>
+  </section>
+
+  <section>
     <h2>Playtime reward</h2>
     <p class="sentence">
       Every <input id="ptMinutes" type="text" inputmode="numeric" value="10"> minutes,
@@ -68,6 +81,19 @@ function positiveInt(v) {
   return /^\d+$/.test(v) && +v > 0 ? +v : null;
 }
 
+function updateDonor() {
+  const name = $("donorName").value.trim();
+  const valid = /^\w{1,16}$/.test(name);
+  for (const [id, action] of [["donorAddCmd", "add"], ["donorRemoveCmd", "remove"]]) {
+    $(id).textContent = `/function lbl:donor/${action} {name:"${valid ? name : "?"}"}`;
+    $(id).nextElementSibling.disabled = !valid;
+  }
+  const error = name && !valid;
+  $("donorStatus").textContent = error ? "Names have up to 16 letters, numbers or underscores." : "";
+  $("donorStatus").className = "status" + (error ? " error" : "");
+}
+$("donorName").addEventListener("input", updateDonor);
+
 // playtime_time is in seconds (the datapack schedules "$(playtime_time)s")
 function updatePlaytime() {
   const minutes = positiveInt($("ptMinutes").value);
@@ -110,6 +136,7 @@ document.querySelectorAll(".cmd button").forEach(btn => btn.addEventListener("cl
   setTimeout(() => btn.textContent = "Copy", 1200);
 }));
 
+updateDonor();
 updatePlaytime();
 updateSpectator();
 updatePortal();
