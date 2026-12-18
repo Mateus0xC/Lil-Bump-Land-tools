@@ -1,8 +1,7 @@
 {
   "title": "Coordinates HUD",
-  "item": "minecraft:compass",
+  "item": "minecraft:filled_map",
   "text": [
-    "Shows your XYZ coordinates and a 24h clock in your action bar.",
-    "Enter `/trigger coordinates` to turn it on or off."
+    "Shows your coordinates, direction and the time in your action bar. Enter `/trigger coordinates` to show, hide or set it up."
   ]
 }
