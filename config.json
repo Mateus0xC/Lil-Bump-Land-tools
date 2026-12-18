@@ -20,7 +20,10 @@
     "description": "Merged Resourcepack",
     "icon": "Geckonomy/assets/gecon/textures/item/item/currency.png",
     "keep_first": [
-      "assets/minecraft/blockstates/petrified_oak_slab.json"
+      "assets/minecraft/blockstates/petrified_oak_slab.json",
+      "assets/vanilla_tweaks/shaders/include/text_colour/inventory_text.glsl",
+      "assets/vanilla_tweaks/shaders/include/text_colour/main_vsh.glsl",
+      "assets/vanilla_tweaks/shaders/include/text_colour/xp_text.glsl"
     ]
   },
   "minecraft": {
