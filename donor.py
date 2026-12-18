@@ -76,7 +76,7 @@ THANKS = {"type": "minecraft:plain_message", "width": WIDTH + WRAP_SLACK,
 for name, body in (("donor", BODY), ("donor_thanks", [THANKS, *BODY])):
     write_json(OUT / f"{name}.json", {
         "type": "minecraft:multi_action",
-        "title": CONTENT["title"],
+        "title": {"translate": "lbl.menu.donor", "fallback": CONTENT["title"]},
         "body": body,
         "pause": False,
         "after_action": "none",
