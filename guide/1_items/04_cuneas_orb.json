@@ -5,8 +5,8 @@
   ],
   "more": [
     "{Right-click} to throw it. The orb flies ahead, opens up and pulls you into [[The Between]], at the same coordinates. Each trip uses up one orb.",
-    "*Donors only:* for anyone else, the orb breaks in the air and drops back as an item.",
-    "*Coming back:* use another orb there to return to the exact spot you left from. A round trip takes two orbs: one to go and one to come back.",
+    "*Donors only:* for anyone else, the orb breaks in the air and goes back to their inventory.",
+    "*Coming back:* use another orb there to return to the exact spot you left from.",
     "*Where to get it:* it can be bought somewhere."
   ]
 }
