@@ -66,7 +66,7 @@ TAB_COLOUR, ACTIVE_COLOUR, TEXT_COLOUR, COMMAND_COLOUR = "gray", "yellow", "whit
 ARGUMENT_COLOUR, KEY_COLOUR, LINK_COLOUR, HEADING_COLOUR = "green", "aqua", TEXT_COLOUR, "yellow"
 DONOR_GAP = 12
 DONOR_LINK = {"click_event": {"action": "run_command", "command": "/trigger menu set 3"},
-              "hover_event": {"action": "show_text", "value": "Become a donor to unlock"}}
+              "hover_event": {"action": "show_text", "value": "See all donor benefits"}}
 RUPEE = dict(DONOR_LINK, text="\uE002", font="gecon:custom", color="white", shadow_color=0)
 DONOR = [RUPEE, dict(DONOR_LINK, text=" Donors only", color="#7D5FF1")]
 DONOR_WIDTH = 9 + text_width(" Donors only")
