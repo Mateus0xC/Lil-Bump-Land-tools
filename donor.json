@@ -4,6 +4,9 @@
   "shiny_color": "#7D5FF1",
   "url": "https://buymeacoffee.com/buffthepixel.net/membership",
   "button": "Join on Buy Me a Coffee",
+  "already": "You're already a donor",
+  "thanks": "Thank you for supporting Lil Bump Land!",
+  "thanks_color": "#FF77BB",
   "text": "Supporting helps cover Lil Bump Land server costs and ensures we can pay our developers ethical wages for their contributions.",
   "tiers": [
     {

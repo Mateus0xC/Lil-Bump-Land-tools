@@ -1,4 +1,5 @@
 """Builds the Become a Donor dialog (lbl:menu/donor) from donor.json: the tiers, their prices and what they give.
+lbl:menu/donor_thanks is the same dialog with the "thanks" line on top, which donors see instead.
 
 The names of the "shiny" tiers are in "shiny_color", which the resourcepack's text shader (shaders/core/text.fsh)
 draws with a shine going over it.
@@ -10,7 +11,7 @@ from common import CONFIG, DATAPACKS, HERE, read_json, write_json
 from vanilla import pad, text_width
 
 CONTENT = read_json(HERE / "donor.json")
-OUT = DATAPACKS / CONFIG["guide"]["datapack"] / "data/lbl/dialog/menu/donor.json"
+OUT = DATAPACKS / CONFIG["guide"]["datapack"] / "data/lbl/dialog/menu"
 WIDTH = 280
 # the item and the gap before its text
 ITEM_WIDTH = 18
@@ -65,15 +66,22 @@ def tier_body(tier: dict) -> list:
             {"type": "minecraft:plain_message", **message(lines, WIDTH)}]
 
 
-write_json(OUT, {
-    "type": "minecraft:multi_action",
-    "title": CONTENT["title"],
-    "body": [{"type": "minecraft:plain_message", **message(paragraph(CONTENT["text"], "gray"), WIDTH)},
-             *(body for tier in CONTENT["tiers"] for body in tier_body(tier))],
-    "pause": False,
-    "after_action": "none",
-    "columns": 1,
-    "actions": [{"label": CONTENT["button"], "width": 200, "action": {"type": "open_url", "url": CONTENT["url"]}}],
-    "exit_action": {"label": {"translate": "gui.back"}, "width": 200,
-                    "action": {"type": "show_dialog", "dialog": "lbl:menu/main"}},
-}, 4)
+BODY = [{"type": "minecraft:plain_message", **message(paragraph(CONTENT["text"], "gray"), WIDTH)},
+        *(body for tier in CONTENT["tiers"] for body in tier_body(tier))]
+HEART = {"text": "\u2764", "color": "#FF5055"}
+THANKS = {"type": "minecraft:plain_message", "width": WIDTH + WRAP_SLACK,
+          "contents": ["", "\n", {"text": CONTENT["already"], "color": "white", "bold": True}, "\n\n", HEART,
+                       {"text": f" {CONTENT['thanks']} ", "color": CONTENT["thanks_color"], "bold": True}, HEART]}
+
+for name, body in (("donor", BODY), ("donor_thanks", [THANKS, *BODY])):
+    write_json(OUT / f"{name}.json", {
+        "type": "minecraft:multi_action",
+        "title": CONTENT["title"],
+        "body": body,
+        "pause": False,
+        "after_action": "none",
+        "columns": 1,
+        "actions": [{"label": CONTENT["button"], "width": 200, "action": {"type": "open_url", "url": CONTENT["url"]}}],
+        "exit_action": {"label": {"translate": "gui.back"}, "width": 200,
+                        "action": {"type": "show_dialog", "dialog": "lbl:menu/main"}},
+    }, 4)

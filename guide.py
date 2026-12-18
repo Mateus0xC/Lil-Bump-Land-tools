@@ -8,7 +8,7 @@ guide/<n>_<tab>/<n>_<page>.json, one folder per tab and one file per page, both 
     page        {"title", "color", "item" (an item id) or "loot" (a loot table), "components", "text", "more", "donor"}
                 "components" (optional) are added to the item shown, like a player head's "profile"
                 "more" (optional) is a longer text on its own page without the sidebar, opened by a "Read more" link
-                "donor" (optional) true puts "Donors only" beside "Read more", in the donor purple, opening the donor menu
+                "donor" (optional) true puts "Donors only" beside "Read more", in the donor purple, opening the donor menu (or a thank-you for donors)
                 without a "title", the page is named after its "translate" key or its item, and the title is shown
                 in the player's language; a "loot" page takes its item's colour unless it gives a "color"
                 text is a list of paragraphs; `backticked` parts are commands (green), and clicking runs them (a dialog can't
@@ -65,7 +65,7 @@ READ_MORE_COLOUR = "gold"
 TAB_COLOUR, ACTIVE_COLOUR, TEXT_COLOUR, COMMAND_COLOUR = "gray", "yellow", "white", "green"
 ARGUMENT_COLOUR, KEY_COLOUR, LINK_COLOUR, HEADING_COLOUR = "green", "aqua", TEXT_COLOUR, "yellow"
 DONOR_GAP = 12
-DONOR_LINK = {"click_event": {"action": "show_dialog", "dialog": "lbl:menu/donor"},
+DONOR_LINK = {"click_event": {"action": "run_command", "command": "/trigger menu set 3"},
               "hover_event": {"action": "show_text", "value": "Become a donor to unlock"}}
 RUPEE = dict(DONOR_LINK, text="\uE002", font="gecon:custom", color="white", shadow_color=0)
 DONOR = [RUPEE, dict(DONOR_LINK, text=" Donors only", color="#7D5FF1")]
