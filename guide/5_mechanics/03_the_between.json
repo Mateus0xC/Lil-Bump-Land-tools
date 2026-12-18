@@ -8,5 +8,6 @@
   "more": [
     "A chaotic dimension with no biomes. Each block that generates is random, so the terrain can be made out of anything. [[Creepers|creeper]], [[Interdimensional Chauffeur Pigs|chauffeur_horn]] and Endermites spawn here.",
     "*Getting there:* only donors can enter, with a [[Cuneas Orb]] or through the basement of any [[Alfred Teleport Station|alfreds_teleport_stations]]."
-  ]
+  ],
+  "donor": true
 }

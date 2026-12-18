@@ -5,14 +5,16 @@ guide/settings.json:
 guide/<n>_<tab>/<n>_<page>.json, one folder per tab and one file per page, both in the order of their numbers;
     the tab is named after its folder ("1_items" is "Items"); links name a page by its file name without the
     number, which can't repeat anywhere in the guide
-    page        {"title", "color", "item" (an item id) or "loot" (a loot table), "components", "text", "more"}
+    page        {"title", "color", "item" (an item id) or "loot" (a loot table), "components", "text", "more", "donor"}
                 "components" (optional) are added to the item shown, like a player head's "profile"
                 "more" (optional) is a longer text on its own page without the sidebar, opened by a "Read more" link
+                "donor" (optional) true puts "Donors only" beside "Read more", in the donor purple, opening the donor menu
                 without a "title", the page is named after its "translate" key or its item, and the title is shown
                 in the player's language; a "loot" page takes its item's colour unless it gives a "color"
                 text is a list of paragraphs; `backticked` parts are commands (green), and clicking runs them (a dialog can't
                 write in the chat); *starred* parts are headings (bold yellow); {keys} and controls are aqua;
-                [[label|page_file]] is a link to that page (underlined); [[Wind Boots]] links to the wind_boots page
+                [[label|page_file]] is a link to that page (underlined); [[Wind Boots]] links to the wind_boots page;
+                a \n starts a new line
 
 Datapack:
     dialog/guide/<tab>/<n>.json, one dialog per page: the tabs in a sidebar on the left, the page on the right,
@@ -62,6 +64,12 @@ READ_MORE = "Read more »"
 READ_MORE_COLOUR = "gold"
 TAB_COLOUR, ACTIVE_COLOUR, TEXT_COLOUR, COMMAND_COLOUR = "gray", "yellow", "white", "green"
 ARGUMENT_COLOUR, KEY_COLOUR, LINK_COLOUR, HEADING_COLOUR = "green", "aqua", TEXT_COLOUR, "yellow"
+DONOR_GAP = 12
+DONOR_LINK = {"click_event": {"action": "show_dialog", "dialog": "lbl:menu/donor"},
+              "hover_event": {"action": "show_text", "value": "Become a donor to unlock"}}
+RUPEE = dict(DONOR_LINK, text="\uE002", font="gecon:custom", color="white", shadow_color=0)
+DONOR = [RUPEE, dict(DONOR_LINK, text=" Donors only", color="#7D5FF1")]
+DONOR_WIDTH = 9 + text_width(" Donors only")
 
 
 def slug(name: str) -> str:
@@ -291,15 +299,20 @@ def page_lines(page: dict) -> list:
     for i, paragraph in enumerate(page["text"]):
         if i:
             lines.append(([], 0))
-        lines += wrap(paragraph)
+        for part in paragraph.split("\n"):
+            lines += wrap(part)
     return lines
 
 
 def read_more_line(tab: dict, n: int) -> tuple:
-    return ([{"text": READ_MORE, "color": READ_MORE_COLOUR,
+    parts = [{"text": READ_MORE, "color": READ_MORE_COLOUR,
               "click_event": {"action": "show_dialog", "dialog": more_id(tab, n)},
-              "hover_event": {"action": "show_text", "value": ["More about ", title_text(tab["pages"][n])]}}],
-            text_width(READ_MORE))
+              "hover_event": {"action": "show_text", "value": ["More about ", title_text(tab["pages"][n])]}}]
+    width = text_width(READ_MORE)
+    if tab["pages"][n].get("donor"):
+        parts += [*pad(DONOR_GAP), *DONOR]
+        width += DONOR_GAP + DONOR_WIDTH
+    return parts, width
 
 
 def dialog_id(tab: dict, n: int) -> str:
@@ -372,6 +385,7 @@ for tab in tabs:
             "title": CONTENT["title"],
             "body": [title_body(page), item_body(page), {"type": "minecraft:plain_message", "width": total_width + WRAP_SLACK,
                      "contents": body(tab, content_lines[slug(tab["name"]), n])}],
+            "pause": False,
         }
         if "more" in page:
             more_lines = page_lines({"text": page["more"]})
@@ -380,6 +394,7 @@ for tab in tabs:
                 "title": CONTENT["title"],
                 "body": [title_body(page), item_body(page), {"type": "minecraft:plain_message", "width": CONTENT_WIDTH + WRAP_SLACK,
                          "contents": column(more_lines)}],
+                "pause": False,
                 "action": {"label": {"translate": "gui.back"}, "width": 200, "action": {"type": "show_dialog", "dialog": dialog_id(tab, n)}},
             }, 4)
         if pages > 1:
